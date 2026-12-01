@@ -6,9 +6,13 @@ shape name the state. See docs/superpowers/specs/2026-11-22-restyle-design.md.
 """
 import html
 import json
+import os
 from collections import Counter, OrderedDict
 
+from .markdown_lite import parse_frontmatter, render_markdown
 from .validate import STATES, VERIFICATIONS, is_stale, is_unknown
+
+_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 DONE_STATES = ["MEASURED", "BUILT"]
 FAILED_STATES = ["KILLED", "NEGATIVE-RESULT"]
@@ -847,6 +851,23 @@ def page_project(proj, entries, ctx):
         if proj.get("closed_note") else ""
     )
 
+    writeup_section = ""
+    if proj.get("writeups"):
+        cards = []
+        for w in proj["writeups"]:
+            href = rel(page, f"projects/{proj['slug']}/{w['slug']}/index.html")
+            cards.append(
+                f'<div class="sheet"><h3><a href="{e(href)}">{e(w["label"])}</a></h3>'
+                f'<p class="seen">{e(w["date"])} · {e(w["subtitle"])}</p>'
+                f'<p>{e(w["summary"])}</p>'
+                f'<p class="mono small"><a href="{e(href)}">Read full write-up &amp; figures &rarr;</a></p></div>'
+            )
+        writeup_section = (
+            '<section aria-labelledby="writeups"><h2 class="band" id="writeups">Research write-ups</h2>'
+            f'<div class="writeup-cards">{"".join(cards)}</div></section>'
+        )
+
+    jump_writeup = '<li><a href="#writeups">Write-ups</a></li>' if proj.get("writeups") else ""
     body = f"""
 <section class="lead">
 <h1 class="title">{e(proj['name'])}{status_stamp(proj)}</h1>
@@ -856,10 +877,11 @@ def page_project(proj, entries, ctx):
 {closed_banner}
 </section>
 <nav class="jump" aria-label="Sections"><ol>
-<li><a href="#overview">Overview</a></li><li><a href="#what">What it is</a></li><li><a href="#exists">What exists</a></li>
+{jump_writeup}<li><a href="#overview">Overview</a></li><li><a href="#what">What it is</a></li><li><a href="#exists">What exists</a></li>
 <li><a href="#measured">What was measured</a></li><li><a href="#not-measured">Not measured or built</a></li>
 <li><a href="#weak">Weaknesses and negative results</a></li><li><a href="#open">Open questions</a></li>
 <li><a href="#evidence">Evidence</a></li></ol></nav>
+{writeup_section}
 {case_study_html(proj, ctx, page)}
 <section><h2 class="band" id="what">What it is</h2>{versions_html(proj, page, ctx) or f'<div class="sheet"><ul class="plain">{what}</ul></div>'}</section>
 {section("What exists", "exists", exists, "No BUILT or IN-PROGRESS entries.")}
@@ -898,6 +920,63 @@ def versions_html(proj, page, ctx):
         cards.append(f'<div class="sheet version"><h3><span class="vnum">Version {i}</span> {e(v["name"])}</h3>'
                      f'<p>{e(v["how"])}</p><ul class="plain">{items}</ul><p class="seen">{e(v["where"])}</p></div>')
     return '<div class="versions">' + "".join(cards) + "</div>"
+
+
+def page_writeup(proj, w, ctx):
+    page = f"projects/{proj['slug']}/{w['slug']}/index.html"
+    md_path = os.path.join(_REPO_ROOT, *w["source"].split("/"))
+    with open(md_path, encoding="utf-8") as fh:
+        meta, md_body = parse_frontmatter(fh.read())
+
+    title = meta.get("title") or w["label"]
+    summary = meta.get("summary") or w["summary"]
+    date_s = meta.get("date") or w["date"]
+    tags = meta.get("tags") or []
+
+    img_prefix = rel(page, f"figures/{proj['slug']}/{w['slug']}/")
+    rewrites = dict(w.get("link_rewrites") or {})
+    article_html, toc = render_markdown(md_body, img_prefix=img_prefix, link_rewrites=rewrites)
+
+    proj_href = rel(page, f"projects/{proj['slug']}/index.html")
+    sibs = []
+    for sw in proj.get("writeups", []):
+        if sw["slug"] == w["slug"]:
+            sibs.append(f'<li><strong>{e(sw["short_label"])}</strong> (current)</li>')
+        else:
+            shref = rel(page, f"projects/{proj['slug']}/{sw['slug']}/index.html")
+            sibs.append(f'<li><a href="{e(shref)}">{e(sw["short_label"])}</a></li>')
+
+    toc_html = ""
+    if toc:
+        toc_lis = "".join(f'<li><a href="#{e(hid)}">{e(htxt)}</a></li>' for hid, htxt in toc)
+        toc_html = f'<nav class="jump" aria-label="Sections"><ol>{toc_lis}</ol></nav>'
+
+    tags_html = (
+        '<ul class="writeup-tags">' + "".join(f"<li>{e(t)}</li>" for t in tags) + "</ul>"
+        if tags else ""
+    )
+
+    body = f"""
+<section class="lead">
+<p class="wallnote"><a href="{e(proj_href)}">&larr; Back to {e(proj['name'])} project &amp; ledger</a> · Published {e(date_s)}</p>
+<h1 class="title">{e(title)}</h1>
+<p class="tagline">{e(w['subtitle'])}</p>
+{tags_html}
+</section>
+<nav class="jump" aria-label="Series"><ul>{"".join(sibs)}</ul></nav>
+{toc_html}
+<article class="writeup-article">
+{article_html}
+</article>
+<p class="wallnote"><a href="{e(proj_href)}">&larr; Return to {e(proj['name'])} evidence ledger</a></p>
+"""
+    return layout(
+        page,
+        title,
+        body,
+        ctx,
+        description=summary,
+    )
 
 
 def page_about(entries, ctx):
@@ -1084,6 +1163,8 @@ def build_site(all_entries, site, build_date):
     pages["projects/index.html"] = page_projects(entries, ctx)
     for p in site["projects"]:
         pages[f"projects/{p['slug']}/index.html"] = page_project(p, entries, ctx)
+        for w in p.get("writeups", []):
+            pages[f"projects/{p['slug']}/{w['slug']}/index.html"] = page_writeup(p, w, ctx)
     pages["about/index.html"] = page_about(entries, ctx)
     pages["resume/index.html"] = page_resume(entries, ctx)
     pages["ai/index.html"] = page_ai(entries, ctx)

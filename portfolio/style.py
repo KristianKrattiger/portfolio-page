@@ -218,6 +218,28 @@ h3.fam .n{{font-family:var(--mono);font-weight:400;font-size:.9rem}}
 .sheet h3:first-child{{margin-top:0}}
 .sheet p{{max-width:72ch}}
 .sheet a{{color:var(--ink)}}
+/* research write-ups */
+.writeup-cards{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 16px}}
+.writeup-cards .sheet{{margin:0}}
+@media (max-width:780px){{.writeup-cards{{grid-template-columns:minmax(0,1fr)}}}}
+.writeup-article{{background:var(--tag);color:var(--ink);border:1.5px solid var(--rule);padding:24px 28px;margin:0 0 24px;overflow-wrap:anywhere}}
+.writeup-article h2.band{{margin-top:32px;background:var(--tag);color:var(--ink);border-bottom:2px solid var(--rule);padding:0 0 6px}}
+.writeup-article h3{{font-size:1.22rem;margin:22px 0 8px;letter-spacing:.04em}}
+.writeup-article p{{max-width:74ch;line-height:1.6}}
+.writeup-article a{{color:var(--ink)}}
+.writeup-article code{{font-family:var(--mono);font-size:.86em;background:var(--manila);padding:1px 4px;border:1px solid var(--rule-soft)}}
+.writeup-article hr{{border:0;border-top:1.5px solid var(--rule);margin:24px 0}}
+.verdict-box{{margin:16px 0 20px;padding:14px 18px;border-left:4px solid var(--rule);background:var(--manila)}}
+.verdict-box p{{margin:0 0 8px;max-width:none}}
+.verdict-box p:last-child{{margin:0}}
+.writeup-list{{margin:8px 0 16px;padding-left:22px;max-width:74ch}}
+.writeup-list li{{margin:0 0 8px;line-height:1.55}}
+.writeup-fig{{margin:22px 0;padding:12px;background:#ffffff;color:#111111;border:1.5px solid var(--rule)}}
+.writeup-fig img{{display:block;width:100%;height:auto}}
+.writeup-fig figcaption{{margin-top:8px;padding-top:6px;border-top:1px solid #d1d5db;font-family:var(--mono);font-size:.78rem;color:#374151}}
+.writeup-tags{{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;list-style:none;padding:0}}
+.writeup-tags li{{font-family:var(--mono);font-size:.74rem;padding:2px 7px;border:1px solid var(--wall-rule);color:var(--wall-ink)}}
+@media (max-width:640px){{.writeup-article{{padding:16px}}}}
 .versions{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 16px}}
 .versions .sheet{{margin:0}}
 .version h3{{font-size:1.45rem;line-height:1.05;text-transform:none;letter-spacing:0}}

@@ -54,13 +54,21 @@ def main(argv=None):
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(content)
-    # Static assets (bundled font + its licence), copied byte for byte.
+    # Static assets (bundled font + its licence, and publication SVG figures), copied byte for byte.
     fonts_src = os.path.join(ROOT, "assets", "fonts")
     if os.path.isdir(fonts_src):
         fonts_out = os.path.join(out, "fonts")
         os.makedirs(fonts_out, exist_ok=True)
         for name in sorted(os.listdir(fonts_src)):
             shutil.copyfile(os.path.join(fonts_src, name), os.path.join(fonts_out, name))
+    figs_src = os.path.join(ROOT, "assets", "figures")
+    if os.path.isdir(figs_src):
+        for dirpath, _dirnames, filenames in os.walk(figs_src):
+            rel_dir = os.path.relpath(dirpath, figs_src)
+            dst_dir = os.path.join(out, "figures") if rel_dir == "." else os.path.join(out, "figures", rel_dir)
+            os.makedirs(dst_dir, exist_ok=True)
+            for name in sorted(filenames):
+                shutil.copyfile(os.path.join(dirpath, name), os.path.join(dst_dir, name))
     print(f"built {len(pages)} files into {out} (build date {build_date.isoformat()})")
     return 0
 

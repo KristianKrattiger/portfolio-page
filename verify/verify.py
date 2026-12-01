@@ -56,7 +56,7 @@ def dist_files(base=DIST, assets=False):
     for d, _, fs in os.walk(base):
         for f in fs:
             r = os.path.relpath(os.path.join(d, f), base).replace(os.sep, "/")
-            if assets or not r.startswith("fonts/"):
+            if assets or not r.startswith(("fonts/", "figures/")):
                 out.append(r)
     return sorted(out)
 
@@ -449,7 +449,7 @@ def check_nojs(parsed):
 ROUTES = ["/", "/index.html", "/not-done/", "/ledger/", "/ledger.json", "/about/", "/resume/", "/ai/",
           "/robots.txt", "/sitemap.xml", "/style.css",
           "/projects/", "/projects/gin/", "/projects/sear/", "/projects/receipts/", "/projects/latch/",
-          "/projects/backstop/", "/projects/priceriot/", "/projects/qsr-erp/", "/projects/tunedin/",
+          "/projects/backstop/", "/projects/diligence-gate/", "/projects/diligence-gate/part-1/", "/projects/diligence-gate/part-2/", "/projects/priceriot/", "/projects/qsr-erp/", "/projects/tunedin/",
           "/fonts/BarlowCondensed-SemiBold.ttf", "/fonts/BarlowCondensed-ExtraBold.ttf", "/fonts/OFL.txt"]
 
 

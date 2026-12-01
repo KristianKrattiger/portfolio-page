@@ -14,13 +14,14 @@
   "resume_summary": "Information Systems & Computer Science senior at CSUF building applied AI evaluation tools, relational databases, ETL pipelines, and operational applications across Python, SQL/SQLite, TypeScript, C++17, and C#/.NET. Experienced leading a multi-developer ERP database and Flask framework build, designing reproducible test harnesses, and documenting both working systems and measured failure modes. Targeting early-career roles in Applied AI Engineering, Systems Architecture, and Technology Risk / Consulting.",
   "next": "Completing my degree at CSUF, finishing the QSR ERP implementation, and targeting early-career roles in Applied AI Engineering, Systems Architecture, and Technology Risk / Consulting.",
   "work_paragraph": [
-    "Probabilistic systems are allowed to propose; deterministic systems decide what gets admitted, executed, or recorded. GIN is the architectural frame. SEAR, Receipts with Assay, Latch, and Backstop test specific verification and control gates under preregistered criteria.",
+    "Probabilistic systems are allowed to propose; deterministic systems decide what gets admitted, executed, or recorded. GIN is the architectural frame. SEAR, Receipts with Assay, Latch, Backstop, and Diligence-Gate test specific verification and control gates under preregistered criteria.",
     "Some gates held on bounded sets. Others failed or were killed under criteria written before running them. Both sides appear here with equal weight, linked directly to primary artifacts."
   ],
   "public_repos": {
     "GIN": "https://github.com/KristianKrattiger/GIN",
     "receipts": "https://github.com/KristianKrattiger/receipts",
-    "PriceRiot": "https://github.com/KristianKrattiger/PriceRiot"
+    "PriceRiot": "https://github.com/KristianKrattiger/PriceRiot",
+    "diligence-gate": "https://github.com/KristianKrattiger/diligence-gate"
   },
   "linkable_shas": {
     "GIN": [
@@ -31,6 +32,16 @@
     ],
     "PriceRiot": [
       "650c8f4"
+    ],
+    "diligence-gate": [
+      "df2d16c",
+      "6ebf24d",
+      "5c4ece4",
+      "420c75a",
+      "361ac95",
+      "7492d5f",
+      "a1acb35",
+      "cce0977"
     ]
   },
   "extra_links": {
@@ -515,6 +526,121 @@
       "group": "research"
     },
     {
+      "slug": "diligence-gate",
+      "name": "Diligence-Gate",
+      "status": "completed",
+      "status_label": "Completed",
+      "closed_note": "Closed across all five stages (Stage 3 N=79 confirmatory test, Phase 4a 5.08B LoRA SVD forensics, Phase 4b DeBERTa-v3 NLI replay, Phase 4c Gate v2.0->v2.1 anti-smuggling redaction, and Stage 5 PREREG_V2 N=55 sealed reserve confirmation): full Part 1 and Part 2 publication write-ups with 7 SVG figures are linked below.",
+      "subtitle": "Preregistered SEC EDGAR grounding evaluation of non-verifiable rubric RL (Ultramarine-1-Flash vs GLM-5.3-Flash), NLI ablation, and LoRA weight forensics",
+      "summary": "Tests whether non-verifiable rubric RL improves financial due-diligence synthesis without eroding deterministic SEC source grounding across N=79 test and N=55 sealed reserve splits, pairing AST/byte-offset verification and 2-pass anti-smuggling redaction with exact 5.08B-param LoRA SVD forensics.",
+      "meta": "Completed · Python · SEC EDGAR · GLM-5.3-Flash / Ultramarine-1-Flash · PyTorch CUDA (QR/SVD, DeBERTa-v3) · Holm-Bonferroni",
+      "what_it_is_ids": [
+        "diligence-gate-stage3-confirmatory",
+        "diligence-gate-nli-negative",
+        "diligence-gate-lora-forensics",
+        "diligence-gate-v2-1-redaction",
+        "diligence-gate-stage5-reserve"
+      ],
+      "writeups": [
+        {
+          "slug": "part-1",
+          "short_label": "Part 1: Stage 3 Confirmatory (N = 79)",
+          "label": "Part 1 — Does Non-Verifiable Rubric RL Preserve Source Faithfulness Without the Agent Harness?",
+          "subtitle": "Stage 3 preregistered N=79 evaluation, G1 reconstruction collapse, and 30-claim G2 audit",
+          "date": "2026-12-01",
+          "summary": "Removes the search harness on 79 pinned SEC filings: Ultramarine beats base GLM by +3.13 pp (adj_p = 0.0021) with 17.4% fewer reasoning tokens, while v1 gating fails G1/G2 (76.7% FA) and exposes RL-concentrated citation misses (7/15 vs 0/15).",
+          "source": "content/writeups/diligence-gate/part-1.md",
+          "link_rewrites": {}
+        },
+        {
+          "slug": "part-2",
+          "short_label": "Part 2: Gate v2.1, LoRA Forensics & Reserve (N = 55)",
+          "label": "Part 2 — Testing Our Own Gate Out-of-Sample: NLI Failure, Bimodal LoRA Forensics, and Prospective Reserve Confirmation",
+          "subtitle": "Phase 4a–4c calibration, 5.08B LoRA SVD, and Stage 5 PREREG_V2 sealed reserve test",
+          "date": "2026-12-01",
+          "summary": "DeBERTa-v3 NLI collapses (71–100% abstain); Gate v2.1 2-pass redaction restores synthesis and blocks 310 smuggled prose numbers; exact LoRA SVD reveals frozen routers + MLA kv_b_proj spikes + rank-4/5 memory gates; sealed N=55 reserve catches both H2_v2 non-replication and out-of-sample regex drift (13.3% -> 46.7% FA).",
+          "source": "content/writeups/diligence-gate/part-2.md",
+          "link_rewrites": {
+            "https://github.com/KristianKrattiger/diligence-gate/blob/main/study/WRITEUP.md": "../part-1/index.html"
+          }
+        }
+      ],
+      "case_study": {
+        "problem": "Public financial agent benchmarks mix search-harness variance with single-pass reasoning quality and score answers with LLM judges that reward fluent prose over verbatim source grounding. Diligence-Gate pins immutable SEC EDGAR chunks across both arms, checks every extracted and derived claim deterministically, and puts its own calibrated verifier through a sealed prospective reserve split.",
+        "flow": [
+          {
+            "stage": "Propose",
+            "title": "Pinned SEC BM25 + Structured Claims",
+            "detail": "GLM-5.3-Flash and Ultramarine-1-Flash receive identical top-40 SEC EDGAR chunks and emit narrative prose alongside structured claims, verbatim quotes, and derivation formulas."
+          },
+          {
+            "stage": "Deterministic Gate",
+            "title": "Byte-Offset Anchor + AST Math + 2-Pass Redact",
+            "detail": "Verifies exact/whitespace quote offsets, unit-aware numeric provenance, and safe AST derivations; Gate v2.1 strips denied claims and unverified smuggled prose numbers in place."
+          },
+          {
+            "stage": "Commit / Audit",
+            "title": "Redacted Output + Guardrailed Verdict",
+            "detail": "Emits redacted analysis or explicit abstention, audited under Holm-Bonferroni tests, G-API parity, G1 coverage, standalone G2a judge kappa, and 30-claim G2b human precision audits."
+          }
+        ],
+        "tradeoff": "Off-the-shelf DeBERTa-v3 NLI collapsed into 71–100% abstention on SEC tables. Gate v2.1 solved the atomic-concatenation reconstruction tax (recovering analytical-reasoning ~5% -> ~70% and swinging risk-awareness positive) and blocked 1.48x more smuggled prose numbers on Ultramarine, yet deploying it onto 55 unseen reserve issuers pushed G2b false alarms from 13.3% back to 46.7% (HTML page breaks, curly apostrophes, 1H shorthand) and refuted Stage 4's exploratory factual-gating DiD (-0.99 pp, p=0.7026). Across exploratory pooled N=134, RL keeps a +2.67 pp raw lift (risk-awareness +4.63 pp, surviving redaction at +7.74 pp on reserve) alongside persistent verbatim-quoting drift (1.95x NOT_FOUND quotes, -2.91 pp strict survival).",
+        "artifacts": [
+          {
+            "label": "Part 1 write-up (Stage 3 confirmatory N=79)",
+            "repo": "diligence-gate",
+            "branch": "main",
+            "sha": "5c4ece4",
+            "path": "study/WRITEUP.md",
+            "entry_id": "diligence-gate-stage3-confirmatory"
+          },
+          {
+            "label": "Part 2 write-up (Phases 4a–4c & Stage 5 N=55 reserve)",
+            "repo": "diligence-gate",
+            "branch": "main",
+            "sha": "cce0977",
+            "path": "study/WRITEUP_V2.md",
+            "entry_id": "diligence-gate-stage5-reserve"
+          },
+          {
+            "label": "Gate v2.1 2-pass anti-smuggling redactor",
+            "repo": "diligence-gate",
+            "branch": "main",
+            "sha": "361ac95",
+            "path": "src/diligence_gate/gate_v2.py",
+            "entry_id": "diligence-gate-v2-1-redaction"
+          },
+          {
+            "label": "5.08B-parameter LoRA exact thin-QR SVD forensics",
+            "repo": "diligence-gate",
+            "branch": "main",
+            "sha": "420c75a",
+            "path": "data/runs/stage4_lora/lora_forensics.json",
+            "entry_id": "diligence-gate-lora-forensics"
+          }
+        ]
+      },
+      "open_questions": [
+        {
+          "q": "Do Ultramarine's risk-awareness lift and verbatim-quoting drift originate in MLA kv_b_proj and rank-4/5 recurrent memory gates (g_b_proj, f_b_proj) or in the 97.16% diffuse routed-expert update mass?",
+          "ids": [
+            "diligence-gate-lora-forensics",
+            "diligence-gate-stage5-reserve"
+          ],
+          "resolves": "Inference-time selective-LoRA ablation (loading attention-only vs MoE-only adapter subsets on a self-hosted GLM-5.3-Flash checkpoint)."
+        },
+        {
+          "q": "Does upstream NFKC/page-break/table normalization during SEC EDGAR ingestion hold out-of-sample deterministic gate false alarms below 20% on new issuers without neural NLI?",
+          "ids": [
+            "diligence-gate-stage5-reserve",
+            "diligence-gate-nli-negative"
+          ],
+          "resolves": "A clean ingestion-normalized verifier evaluated prospectively on a fresh issuer-disjoint SEC split."
+        }
+      ],
+      "group": "research"
+    },
+    {
       "slug": "priceriot",
       "name": "PriceRiot",
       "group": "other",
@@ -748,6 +874,8 @@
           "backed_by": [
             "backstop-stage1-stop-gate",
             "backstop-diagnosis-confirmatory",
+            "diligence-gate-stage3-confirmatory",
+            "diligence-gate-stage5-reserve",
             "latch-study2-agreement"
           ]
         },
@@ -764,7 +892,9 @@
           "backed_by": [
             "gin-sear-decode-constraint",
             "gin-nc-baseline",
-            "sear-demo-pipeline"
+            "sear-demo-pipeline",
+            "diligence-gate-v2-1-redaction",
+            "diligence-gate-lora-forensics"
           ]
         }
       ]

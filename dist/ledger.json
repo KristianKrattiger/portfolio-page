@@ -1,21 +1,21 @@
 {
   "generated_from": "content/ledger.yaml",
-  "build_date": "2026-11-25",
+  "build_date": "2026-12-01",
   "stale_rule": "as_of older than 90 days before build_date; month-precision dates count from the 1st",
   "hidden_entries_excluded": 4,
   "counts": {
     "by_state": {
-      "MEASURED": 9,
-      "BUILT": 17,
+      "MEASURED": 12,
+      "BUILT": 18,
       "IN-PROGRESS": 3,
       "DESIGN-ONLY": 4,
       "BLOCKED": 1,
       "NOT-DONE": 3,
       "KILLED": 1,
-      "NEGATIVE-RESULT": 16
+      "NEGATIVE-RESULT": 17
     },
     "by_verification": {
-      "LINKED": 32,
+      "LINKED": 37,
       "AUTHOR-REPORTED": 22
     },
     "stale": 9
@@ -2117,6 +2117,342 @@
           "synthetic": false,
           "system": "same",
           "date": "2026-11-21"
+        }
+      ],
+      "state": "NEGATIVE-RESULT",
+      "verification": "LINKED",
+      "visibility": "public",
+      "stale": false
+    },
+    {
+      "as_of": "2026-12-01",
+      "claim": "Exact thin-QR and r-by-r SVD across all 5,076,623,360 adapter parameters (36,784 modules) of Ultramarine-1-Flash-LoRA revealed a bimodal RL weight footprint: zero MoE router updates and uniform diffuse energy across 36,288 routed experts (Gini 0.0029, 97.16% energy), paired with concentrated MLA kv_b_proj spikes (all 10 largest modules, peak L43 3.8x expert mean) and rank-4/5 steering in gated-recurrence memory gates (g_b_proj PR 4.20/64, f_b_proj PR 5.28/64).",
+      "does_not_show": "Causal attribution of rubric lift or verbatim-quoting drift to specific LoRA modules without inference-time selective-LoRA ablation on a self-hosted GLM-5.3-Flash checkpoint.",
+      "evidence": [
+        {
+          "repo": "diligence-gate",
+          "path": "data/runs/stage4_lora/lora_forensics.json",
+          "branch": "main",
+          "sha": "420c75a",
+          "tier": 1,
+          "dirty": false,
+          "note": "exact QR/SVD metrics across all 36,784 LoRA modules"
+        },
+        {
+          "repo": "diligence-gate",
+          "path": "scripts/lora_forensics.py",
+          "branch": "main",
+          "sha": "420c75a",
+          "tier": 1,
+          "dirty": false,
+          "note": "exact thin-QR SVD forensics script"
+        },
+        {
+          "repo": "diligence-gate",
+          "path": "docs/STAGE4_LORA_FORENSICS.md",
+          "branch": "main",
+          "sha": "420c75a",
+          "tier": 2,
+          "dirty": false,
+          "note": "Phase 4a mechanistic analysis"
+        }
+      ],
+      "id": "diligence-gate-lora-forensics",
+      "measurements": [
+        {
+          "metric": "MoE routed-expert energy share, Gini inequality, and router tensor count",
+          "value": "97.16% energy, Gini 0.0029 (per-layer 0.0016-0.0033), 0 router tensors; w2 PR 55.97/64",
+          "denominator": "36,288 routed-expert modules across 42 MoE layers x 288 experts (5,076,623,360 total params)",
+          "dataset": "paperinstruments/Ultramarine-1-Flash-LoRA (r=64, alpha=64, 10.15 GB safetensors)",
+          "synthetic": false,
+          "system": "RTX 4070 exact thin-QR + r x r SVD (65.7s)",
+          "date": "2026-12-01"
+        },
+        {
+          "metric": "Top-10 largest updates and lowest-rank steering submodules",
+          "value": "10/10 MLA kv_b_proj (peak L43 ||dW||_F=0.2805, ||dW||_2=0.1332); g_b_proj PR 4.20 (top-1 47.2%), f_b_proj PR 5.28 (top-1 39.1%)",
+          "denominator": "11 MLA layers and 34 gated linear-recurrence layers (45 layers total)",
+          "dataset": "same",
+          "synthetic": false,
+          "system": "same",
+          "date": "2026-12-01"
+        }
+      ],
+      "project": "diligence-gate",
+      "state": "MEASURED",
+      "verification": "LINKED",
+      "visibility": "public",
+      "stale": false
+    },
+    {
+      "as_of": "2026-12-01",
+      "claim": "On 79 paired held-out SEC EDGAR tasks with the agent search harness removed, non-verifiable rubric RL (Ultramarine-1-Flash vs base GLM-5.3-Flash) delivered a confirmatory +3.13 pp overall rubric lift (Holm adj_p = 0.0021) using 17.4% fewer reasoning tokens, while the v1 deterministic gate failed both G1 anti-latch coverage and G2 manual precision (76.7% false alarms) and stamped GUARDRAIL FAILED — GAIN NOT CLEAN.",
+      "does_not_show": "A clean grounding verdict under v1 (G1 and G2 failed, confounding H3), multi-turn agentic search behavior, or removal of the Fireworks vs Paper Instruments FP8 serving-stack confound.",
+      "evidence": [
+        {
+          "repo": "diligence-gate",
+          "path": "study/PREREG.md",
+          "branch": "main",
+          "sha": "df2d16c",
+          "tier": 1,
+          "dirty": false,
+          "note": "binding Stage 2 preregistration before commit-seeded test draw"
+        },
+        {
+          "repo": "diligence-gate",
+          "path": "study/analysis/report.txt",
+          "branch": "main",
+          "sha": "6ebf24d",
+          "tier": 1,
+          "dirty": false,
+          "note": "frozen Stage 3 N=79 confirmatory report"
+        },
+        {
+          "repo": "diligence-gate",
+          "path": "data/runs/stage3_confirmatory/manual_audit.json",
+          "branch": "main",
+          "sha": "6ebf24d",
+          "tier": 1,
+          "dirty": false,
+          "note": "30-claim G2 manual audit (15/arm)"
+        },
+        {
+          "repo": "diligence-gate",
+          "path": "study/WRITEUP.md",
+          "branch": "main",
+          "sha": "5c4ece4",
+          "tier": 2,
+          "dirty": false,
+          "note": "Part 1 standalone publication write-up"
+        }
+      ],
+      "id": "diligence-gate-stage3-confirmatory",
+      "measurements": [
+        {
+          "metric": "H1 overall raw rubric (Ultramarine vs GLM-Base)",
+          "value": "0.3103 vs 0.2791 (+3.13 pp, 95% CI [+1.33, +4.90], Holm adj_p = 0.0021)",
+          "denominator": "79 paired held-out DiligenceBench tasks (80 drawn, 1 base parse error)",
+          "dataset": "data/splits/test.jsonl (commit-seeded from df2d16c) + pinned SEC EDGAR filings",
+          "synthetic": false,
+          "system": "GLM-5.3-Flash (Fireworks FP8) vs Ultramarine-1-Flash (Paper Instruments FP8), Gemini 3.8 Flash judge",
+          "date": "2026-12-01"
+        },
+        {
+          "metric": "H2 analytical-reasoning / H3 arith-aware gate v1 survival",
+          "value": "+1.55 pp (adj_p = 0.3800, null) / -3.11 pp (adj_p = 0.3800, confounded by G2)",
+          "denominator": "79 paired tasks (v1 survival 0.6046 vs 0.6358)",
+          "dataset": "same",
+          "synthetic": false,
+          "system": "same",
+          "date": "2026-12-01"
+        },
+        {
+          "metric": "G1 abstention & non-abstained factual retention / G2 judge kappa & manual FA",
+          "value": "abstain 25.3%/28.7%, ret 62.5%/65.0% (FAIL) / kappa 0.9284 (PASS), manual FA 76.7% (FAIL)",
+          "denominator": "79/80 parsed tasks; 1,464 paired judge criteria; 30 audited denied claims (0/15 base vs 7/15 RL true ungrounded)",
+          "dataset": "same",
+          "synthetic": false,
+          "system": "same",
+          "date": "2026-12-01"
+        }
+      ],
+      "project": "diligence-gate",
+      "state": "MEASURED",
+      "verification": "LINKED",
+      "visibility": "public",
+      "stale": false
+    },
+    {
+      "as_of": "2026-12-01",
+      "claim": "Prospective PREREG_V2 testing on the sealed N=55 SEC reserve split (100% parse parity, standalone judge kappa 0.9399) showed that Stage 4's factual-gating DiD did not replicate (-0.99 pp, p=0.7026) and unseen SEC issuers pushed Gate v2.1 false alarms from 13.3% back to 46.7% (G1/G2b FAIL), while Ultramarine's gated risk-awareness lift (+7.74 pp) and verbatim-quoting drift (-4.07 pp strict survival, 1.70x NOT_FOUND quotes, 1.31x smuggled numbers) replicated across both splits.",
+      "does_not_show": "A clean guardrail-passing verdict on deterministic survival (G1 and G2b failed out-of-sample), causal LoRA module attribution, or elimination of the Fireworks vs Paper Instruments serving-stack confound.",
+      "evidence": [
+        {
+          "repo": "diligence-gate",
+          "path": "study/PREREG_V2.md",
+          "branch": "main",
+          "sha": "7492d5f",
+          "tier": 1,
+          "dirty": false,
+          "note": "binding PREREG_V2 registration before reserve SEC pinning"
+        },
+        {
+          "repo": "diligence-gate",
+          "path": "data/runs/stage5_reserve_confirmatory/prereg_v2_report.txt",
+          "branch": "main",
+          "sha": "a1acb35",
+          "tier": 1,
+          "dirty": false,
+          "note": "frozen N=55 prospective confirmatory report"
+        },
+        {
+          "repo": "diligence-gate",
+          "path": "data/runs/stage5_reserve_confirmatory/manual_audit.json",
+          "branch": "main",
+          "sha": "a1acb35",
+          "tier": 1,
+          "dirty": false,
+          "note": "30-claim out-of-sample G2b manual audit"
+        },
+        {
+          "repo": "diligence-gate",
+          "path": "data/runs/stage5_reserve_confirmatory/g2_regrade.json",
+          "branch": "main",
+          "sha": "a1acb35",
+          "tier": 1,
+          "dirty": false,
+          "note": "standalone 20-task pass-2 judge stability (kappa=0.9399)"
+        },
+        {
+          "repo": "diligence-gate",
+          "path": "study/WRITEUP_V2.md",
+          "branch": "main",
+          "sha": "cce0977",
+          "tier": 2,
+          "dirty": false,
+          "note": "Part 2 publication write-up + exploratory pooled N=134 synthesis"
+        }
+      ],
+      "id": "diligence-gate-stage5-reserve",
+      "measurements": [
+        {
+          "metric": "Primary PREREG_V2 family: H1_v2 raw overall / H2_v2 factual DiD / H3_v2 arith survival",
+          "value": "+2.01 pp (adj_p=0.2076) / -0.99 pp (adj_p=0.7026) / -1.76 pp (adj_p=0.3170) — all null",
+          "denominator": "55 paired unseen reserve tasks (100.0%/100.0% parsed, 10,000 permutation resamples)",
+          "dataset": "data/splits/reserve.jsonl (SHA-256 44676212...05cd3) + 55/55 pinned SEC filings",
+          "synthetic": false,
+          "system": "GLM-5.3-Flash vs Ultramarine-1-Flash, Gate v2.1 redact, Gemini 3.8 Flash judge",
+          "date": "2026-12-01"
+        },
+        {
+          "metric": "Guardrails G-API / G1 / G2a / G2b",
+          "value": "100%/100% (PASS) / abstain 1.8%/5.5%, fact_ret 71.1%/76.4% (FAIL) / kappa 0.9399 (PASS) / manual FA 46.7% (FAIL)",
+          "denominator": "55 paired tasks; 1,422 paired judge criteria; 30 audited denied claims (16/30 TU, prec 53.3% CI [36.1%, 69.8%])",
+          "dataset": "same",
+          "synthetic": false,
+          "system": "same",
+          "date": "2026-12-01"
+        },
+        {
+          "metric": "Replicated secondary signals: gated risk-awareness, strict survival, quote/prose drift",
+          "value": "risk +7.74 pp [+1.27, +14.30]; strict -4.07 pp [-7.87, -0.33]; NOT_FOUND 39 vs 23 (1.70x); smuggled nums 84 vs 64 (1.31x)",
+          "denominator": "55 paired reserve tasks (exploratory pooled N=134: raw overall +2.67 pp p=0.0007, risk +4.63 pp p=0.0044, arith survival -3.24 pp p=0.0140)",
+          "dataset": "same (plus exploratory pooled test+reserve N=134)",
+          "synthetic": false,
+          "system": "same",
+          "date": "2026-12-01"
+        }
+      ],
+      "project": "diligence-gate",
+      "state": "MEASURED",
+      "verification": "LINKED",
+      "visibility": "public",
+      "stale": false
+    },
+    {
+      "as_of": "2026-12-01",
+      "claim": "Gate v2.1 replaced atomic-claim concatenation with a zero-prompt-change 2-pass deterministic narrative redactor (Pass 1 denied-claim suppression, Pass 2 admitted-only anti-smuggling guard), restoring analytical-reasoning 27x/103x and swinging risk-awareness positive on a 20-task test spot-check while blocking 162 smuggled prose numbers across 159 cached proposals.",
+      "does_not_show": "Out-of-sample precision stability on unseen SEC issuers (tested prospectively in diligence-gate-stage5-reserve, where G2b false alarms drifted from 13.3% to 46.7%).",
+      "evidence": [
+        {
+          "repo": "diligence-gate",
+          "path": "src/diligence_gate/gate_v2.py",
+          "branch": "main",
+          "sha": "361ac95",
+          "tier": 1,
+          "dirty": false,
+          "note": "Gate v2.1 2-pass deterministic narrative redaction implementation"
+        },
+        {
+          "repo": "diligence-gate",
+          "path": "data/runs/stage4_gate_v2_1_redact/spotcheck_20.json",
+          "branch": "main",
+          "sha": "361ac95",
+          "tier": 1,
+          "dirty": false,
+          "note": "seeded 20-task Gemini spot-check (Raw vs v2.0 concat vs v2.1 redact)"
+        },
+        {
+          "repo": "diligence-gate",
+          "path": "tests/test_gate_v2_redaction.py",
+          "branch": "main",
+          "sha": "361ac95",
+          "tier": 1,
+          "dirty": false,
+          "note": "unit tests including anti-smuggling invariant (23/23 passing)"
+        }
+      ],
+      "id": "diligence-gate-v2-1-redaction",
+      "project": "diligence-gate",
+      "results": [
+        {
+          "metric": "20-task spot-check analytical-reasoning & risk-awareness (v2.0 concat -> v2.1 redact)",
+          "value": "analytical 0.0073/0.0024 -> 0.1967/0.2480; risk -0.0331/-0.0405 -> +0.0792/+0.0675",
+          "denominator": "20 seeded paired tasks from spent test.jsonl (seed=42); 61 base / 101 RL smuggled numbers blocked across 159 proposals",
+          "dataset": "data/splits/test.jsonl (calibration split)",
+          "synthetic": false,
+          "system": "Gate v2.1 (--reconstruct redact), Gemini 3.8 Flash judge",
+          "date": "2026-12-01"
+        }
+      ],
+      "state": "BUILT",
+      "verification": "LINKED",
+      "visibility": "public",
+      "stale": false
+    },
+    {
+      "as_of": "2026-12-01",
+      "claim": "Off-the-shelf MNLI DeBERTa-v3 (cross-encoder/nli-deberta-v3-base) replayed across all 2,119 Stage 3 SEC claims collapsed into 71.2%–100.0% task abstention across every NLI configuration, driven by cross-year table false contradictions, unit-scale blindness, first-person SEC pronoun shifts, and derived arithmetic.",
+      "does_not_show": "Performance of domain-specific financial NLI models trained on SEC tables or multi-step financial arithmetic.",
+      "evidence": [
+        {
+          "repo": "diligence-gate",
+          "path": "data/runs/stage4_gate_v2/ablation_summary.json",
+          "branch": "main",
+          "sha": "420c75a",
+          "tier": 1,
+          "dirty": false,
+          "note": "offline NLI ablation table on N=79 Stage 3 proposals"
+        },
+        {
+          "repo": "diligence-gate",
+          "path": "data/runs/stage4_gate_v2/stage3_nli_scores.json",
+          "branch": "main",
+          "sha": "420c75a",
+          "tier": 1,
+          "dirty": false,
+          "note": "exact quote and chunk-window NLI scores across 2,119 claims"
+        },
+        {
+          "repo": "diligence-gate",
+          "path": "docs/STAGE4_GATE_V2.md",
+          "branch": "main",
+          "sha": "420c75a",
+          "tier": 2,
+          "dirty": false,
+          "note": "Phase 4b/4c analysis"
+        }
+      ],
+      "id": "diligence-gate-nli-negative",
+      "project": "diligence-gate",
+      "results": [
+        {
+          "metric": "Task abstention across NLI modes (v1 tau=0.50; v2 contra 0.85; v2 hybrid 0.50; v2 strict)",
+          "value": "98.7%/95.0%; 73.4%/71.2%; 92.4%/91.2%; 97.5%/100.0%",
+          "denominator": "79 glm_base and 80 ultramarine tasks (2,119 total claims: 1,450 extracted, 669 derived)",
+          "dataset": "cached Stage 3 proposals on data/splits/test.jsonl",
+          "synthetic": false,
+          "system": "cross-encoder/nli-deberta-v3-base (CUDA bf16, RTX 4070)",
+          "date": "2026-12-01"
+        },
+        {
+          "metric": "Mean full-chunk contradiction / derived quote entailment >= 0.5",
+          "value": "0.700 extracted full_con (vs 0.121 quote_con) / 5.4% derived quote_ent >= 0.5",
+          "denominator": "1,450 extracted and 669 derived claims",
+          "dataset": "same",
+          "synthetic": false,
+          "system": "same",
+          "date": "2026-12-01"
         }
       ],
       "state": "NEGATIVE-RESULT",
