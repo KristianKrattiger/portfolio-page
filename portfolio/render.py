@@ -63,6 +63,7 @@ SVG_DEFS = """<svg class="defs" aria-hidden="true" focusable="false" width="0" h
 <symbol id="s-not-done" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
 <symbol id="s-killed" viewBox="0 0 12 12"><path d="M2 2 L10 10 M10 2 L2 10" stroke="currentColor" stroke-width="2.2" fill="none"/></symbol>
 <symbol id="s-negative-result" viewBox="0 0 12 12"><polygon points="1.5,2.5 10.5,2.5 6,10.5" fill="currentColor"/></symbol>
+<symbol id="s-completed" viewBox="0 0 12 12"><path d="M1.8 6.4 L4.7 9.3 L10.2 2.8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
 </defs></svg>"""
 
 
@@ -512,11 +513,17 @@ def page_home(entries, ctx):
     vc = Counter(x["verification"] for x in entries)
     stale_n = sum(1 for x in entries if ctx.stale(x))
     disagree_n = sum(1 for x in entries if x.get("disagreement"))
+    completed_n = sum(1 for p in site["projects"] if p.get("status") == "completed")
+    total_projects = len(site["projects"])
     targets = {"done": "ledger/index.html", "failed": "not-done/index.html",
                "unfinished": "not-done/index.html#unfinished"}
     counts = "".join(
         f'<li><a href="{rel(page, targets[k])}"><span class="bigtape {k}">{shape(FAMILY_SHAPE[k])}'
         f'{e(label)}<span class="num">{fc[k]}</span></span></a></li>' for k, label, _s in FAMILIES)
+    counts += (
+        f'<li><a href="{rel(page, "projects/index.html")}"><span class="bigtape completed">'
+        f'{shape("completed")}Completed<span class="num">{completed_n}</span></span></a></li>'
+    )
     newest = sorted(entries, key=lambda x: (x["as_of"], x["id"]), reverse=True)[:3]
     headline = site.get("hero_headline") or site["name"]
     sub = site.get("hero_subheadline") or site["line"]
@@ -525,8 +532,8 @@ def page_home(entries, ctx):
 <h1 class="title hero-title">{e(headline)}</h1>
 <p class="hero-sub">{e(sub)}</p>
 {hero_links_html(site, page)}
-<ul class="counts" aria-label="Entries by family, computed from the ledger">{counts}</ul>
-<p class="wallnote">{len(entries)} public entries: {vc.get('LINKED', 0)} linked to a commit, {vc.get('AUTHOR-REPORTED', 0)} author-reported, {stale_n} stale, {disagree_n} where sources disagree. Counts are computed at build time.</p>
+<ul class="counts" aria-label="Entries by family and completed projects, computed at build time">{counts}</ul>
+<p class="wallnote">{completed_n} of {total_projects} projects completed · {len(entries)} public entries: {vc.get('LINKED', 0)} linked to a commit, {vc.get('AUTHOR-REPORTED', 0)} author-reported, {stale_n} stale, {disagree_n} where sources disagree. Counts are computed at build time.</p>
 </section>
 <section aria-labelledby="h-research"><h2 class="band" id="h-research">Research</h2>
 {project_rows(entries, site, page, "research")}</section>
@@ -930,6 +937,7 @@ def page_writeup(proj, w, ctx):
 
     title = meta.get("title") or w["label"]
     summary = meta.get("summary") or w["summary"]
+    abstract = meta.get("abstract") or ""
     date_s = meta.get("date") or w["date"]
     tags = meta.get("tags") or []
 
@@ -956,6 +964,12 @@ def page_writeup(proj, w, ctx):
         if tags else ""
     )
 
+    abstract_html = (
+        f'<section class="sheet writeup-abstract" aria-labelledby="abstract">'
+        f'<h2 id="abstract">Abstract</h2><p>{e(abstract)}</p></section>'
+        if abstract else ""
+    )
+
     body = f"""
 <section class="lead">
 <p class="wallnote"><a href="{e(proj_href)}">&larr; Back to {e(proj['name'])} project &amp; ledger</a> · Published {e(date_s)}</p>
@@ -965,6 +979,7 @@ def page_writeup(proj, w, ctx):
 </section>
 <nav class="jump" aria-label="Series"><ul>{"".join(sibs)}</ul></nav>
 {toc_html}
+{abstract_html}
 <article class="writeup-article">
 {article_html}
 </article>
