@@ -52,6 +52,18 @@
       }
     ]
   },
+  "live_workpapers": [
+    {
+      "title": "Tieout — Click-to-Verify Credit Tearsheets",
+      "stamp": "Live static route",
+      "href": "tieout/",
+      "summary": "Self-contained credit workpapers for UNIT, RRC, and VSAT where every figure snaps to its SHA-256-pinned SEC EDGAR 10-K byte offset, every derived ratio exports as a live Excel formula (.xlsx), and excluded indentures are logged transparently.",
+      "meta": "3 issuers (UNIT · RRC · VSAT) · Raw EDGAR Byte Inspector · Audited .xlsx Downloads",
+      "cta_label": "Open /tieout/ workpapers",
+      "related_project": "diligence-gate",
+      "related_label": "Motivating study: Diligence-Gate"
+    }
+  ],
   "projects": [
     {
       "slug": "gin",
@@ -531,6 +543,12 @@
       "status": "completed",
       "status_label": "Completed",
       "closed_note": "Closed across all five stages (Stage 3 N=79 confirmatory test, Phase 4a 5.08B LoRA SVD forensics, Phase 4b DeBERTa-v3 NLI replay, Phase 4c Gate v2.0->v2.1 anti-smuggling redaction, and Stage 5 PREREG_V2 N=55 sealed reserve confirmation): full Part 1 and Part 2 publication write-ups with 7 SVG figures are linked below.",
+      "callout": {
+        "label": "Motivated Tieout",
+        "text": "The failure modes measured here — out-of-sample regex drift on the sealed reserve, NLI collapse on SEC tables, and prose number smuggling — motivated Tieout, a click-to-verify credit workpaper system bound directly to SEC EDGAR byte offsets.",
+        "link_label": "Open live Tieout credit tearsheets (/tieout/)",
+        "href": "tieout/"
+      },
       "subtitle": "Preregistered SEC EDGAR grounding evaluation of non-verifiable rubric RL (Ultramarine-1-Flash vs GLM-5.3-Flash), NLI ablation, and LoRA weight forensics",
       "summary": "Tests whether non-verifiable rubric RL improves financial due-diligence synthesis without eroding deterministic SEC source grounding across N=79 test and N=55 sealed reserve splits, pairing AST/byte-offset verification and 2-pass anti-smuggling redaction with exact 5.08B-param LoRA SVD forensics.",
       "meta": "Completed · Python · SEC EDGAR · GLM-5.3-Flash / Ultramarine-1-Flash · PyTorch CUDA (QR/SVD, DeBERTa-v3) · Holm-Bonferroni",

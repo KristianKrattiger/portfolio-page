@@ -69,6 +69,14 @@ def main(argv=None):
             os.makedirs(dst_dir, exist_ok=True)
             for name in sorted(filenames):
                 shutil.copyfile(os.path.join(dirpath, name), os.path.join(dst_dir, name))
+    tieout_src = os.path.join(ROOT, "assets", "tieout")
+    if os.path.isdir(tieout_src):
+        tieout_out = os.path.join(out, "tieout")
+        os.makedirs(tieout_out, exist_ok=True)
+        for name in sorted(os.listdir(tieout_src)):
+            src_path = os.path.join(tieout_src, name)
+            if os.path.isfile(src_path):
+                shutil.copyfile(src_path, os.path.join(tieout_out, name))
     print(f"built {len(pages)} files into {out} (build date {build_date.isoformat()})")
     return 0
 

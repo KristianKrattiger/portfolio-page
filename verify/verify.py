@@ -49,14 +49,15 @@ def run(cmd, **kw):
 
 
 def dist_files(base=DIST, assets=False):
-    """Every file in dist/. assets=False leaves out fonts/ (the bundled font binaries and
-    their licence text, copied byte for byte from assets/fonts and never generated), so
-    text scans only see what the build writes."""
+    """Every file in dist/. assets=False leaves out static pass-through assets
+    (bundled fonts, publication SVG figures, and self-contained /tieout/ workpapers,
+    copied byte for byte from assets/ and never generated), so portfolio text/CSS scans
+    only see what the build writes."""
     out = []
     for d, _, fs in os.walk(base):
         for f in fs:
             r = os.path.relpath(os.path.join(d, f), base).replace(os.sep, "/")
-            if assets or not r.startswith(("fonts/", "figures/")):
+            if assets or not r.startswith(("fonts/", "figures/", "tieout/")):
                 out.append(r)
     return sorted(out)
 
@@ -450,7 +451,55 @@ ROUTES = ["/", "/index.html", "/not-done/", "/ledger/", "/ledger.json", "/about/
           "/robots.txt", "/sitemap.xml", "/style.css",
           "/projects/", "/projects/gin/", "/projects/sear/", "/projects/receipts/", "/projects/latch/",
           "/projects/backstop/", "/projects/diligence-gate/", "/projects/diligence-gate/part-1/", "/projects/diligence-gate/part-2/", "/projects/priceriot/", "/projects/qsr-erp/", "/projects/tunedin/",
+          "/tieout/", "/tieout/index.html", "/tieout/unit.html", "/tieout/rrc.html", "/tieout/vsat.html",
+          "/tieout/unit_tieout_workpaper.xlsx", "/tieout/rrc_tieout_workpaper.xlsx", "/tieout/vsat_tieout_workpaper.xlsx",
           "/fonts/BarlowCondensed-SemiBold.ttf", "/fonts/BarlowCondensed-ExtraBold.ttf", "/fonts/OFL.txt"]
+
+
+TIEOUT_FILES = [
+    "index.html",
+    "unit.html",
+    "rrc.html",
+    "vsat.html",
+    "unit_tieout_workpaper.xlsx",
+    "rrc_tieout_workpaper.xlsx",
+    "vsat_tieout_workpaper.xlsx",
+]
+
+
+def check_tieout_static():
+    tieout_dir = os.path.join(DIST, "tieout")
+    problems = []
+    for name in TIEOUT_FILES:
+        p = os.path.join(tieout_dir, name)
+        if not os.path.isfile(p):
+            problems.append(f"missing tieout/{name}")
+            continue
+        if name.endswith(".xlsx"):
+            with open(p, "rb") as fh:
+                if fh.read(4) != b"PK\x03\x04":
+                    problems.append(f"tieout/{name}: invalid xlsx/zip header")
+    checked_links = 0
+    for name in ("index.html", "unit.html", "rrc.html", "vsat.html"):
+        p = os.path.join(tieout_dir, name)
+        if not os.path.isfile(p):
+            continue
+        txt = open(p, encoding="utf-8").read()
+        if 'class="masthead"' in txt:
+            problems.append(f"tieout/{name}: unexpected portfolio masthead chrome")
+        if name != "index.html" and '<a class="brand-logo" href="index.html">TIEOUT</a>' not in txt:
+            problems.append(f"tieout/{name}: missing TIEOUT brand nav link to index.html")
+        for href in re.findall(r'(?:href|src)=["\']([^"\']+)["\']', txt):
+            if href.startswith(("http://", "https://", "mailto:", "#", "${")):
+                continue
+            checked_links += 1
+            target = os.path.normpath(os.path.join(tieout_dir, href.partition("#")[0]))
+            if not os.path.isfile(target):
+                problems.append(f"tieout/{name} -> {href} missing")
+    record("Tieout static workpapers (co-located HTML + .xlsx, relative links, standalone header)",
+           "static check over dist/tieout/*", not problems,
+           f"{len(TIEOUT_FILES)} files, {checked_links} relative links checked"
+           + (f"; problems: {problems[:8]}" if problems else ""))
 
 
 def check_live(base):
@@ -494,6 +543,7 @@ def main():
     check_banned(parsed)
     check_keyboard_static(parsed)
     check_nojs(parsed)
+    check_tieout_static()
     if args.live:
         check_live(args.live)
     else:

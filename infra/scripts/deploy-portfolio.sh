@@ -87,6 +87,13 @@ REQUIRED_FILES=(
   "sitemap.xml"
   "fonts/BarlowCondensed-SemiBold.ttf"
   "fonts/BarlowCondensed-ExtraBold.ttf"
+  "tieout/index.html"
+  "tieout/unit.html"
+  "tieout/rrc.html"
+  "tieout/vsat.html"
+  "tieout/unit_tieout_workpaper.xlsx"
+  "tieout/rrc_tieout_workpaper.xlsx"
+  "tieout/vsat_tieout_workpaper.xlsx"
 )
 for rel in "${REQUIRED_FILES[@]}"; do
   if [[ ! -f "${STAGE_DIR}/${rel}" ]]; then
@@ -135,6 +142,13 @@ SMOKE_ROUTES=(
   "/sitemap.xml"
   "/ledger.json"
   "/style.css"
+  "/tieout/"
+  "/tieout/unit.html"
+  "/tieout/rrc.html"
+  "/tieout/vsat.html"
+  "/tieout/unit_tieout_workpaper.xlsx"
+  "/tieout/rrc_tieout_workpaper.xlsx"
+  "/tieout/vsat_tieout_workpaper.xlsx"
 )
 
 smoke_ok=1

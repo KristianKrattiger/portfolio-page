@@ -723,11 +723,35 @@ def page_facet(entries, ctx, facet, value):
 def page_projects(entries, ctx):
     page = "projects/index.html"
     site = ctx.site
+    workpaper_section = ""
+    workpapers = site.get("live_workpapers") or []
+    if workpapers:
+        cards = []
+        for wp in workpapers:
+            href = rel(page, wp["href"])
+            stamp = f' <span class="status-stamp">{e(wp["stamp"])}</span>' if wp.get("stamp") else ""
+            meta = f'<p class="seen">{e(wp["meta"])}</p>' if wp.get("meta") else ""
+            links = [f'<a href="{e(href)}">{e(wp.get("cta_label") or wp["title"])} &rarr;</a>']
+            if wp.get("related_project"):
+                rel_href = rel(page, f"projects/{wp['related_project']}/index.html")
+                links.append(f'<a href="{e(rel_href)}">{e(wp.get("related_label") or wp["related_project"])}</a>')
+            cards.append(
+                f'<div class="sheet">'
+                f'<div class="workpaper-head"><h3><a href="{e(href)}">{e(wp["title"])}</a></h3>{stamp}</div>'
+                f'<p>{e(wp["summary"])}</p>{meta}'
+                f'<p class="mono small">{" · ".join(links)}</p></div>'
+            )
+        workpaper_section = (
+            '<section aria-labelledby="h-workpapers"><h2 class="band" id="h-workpapers">Live workpapers</h2>'
+            + "".join(cards)
+            + "</section>"
+        )
     body = f"""
 <section class="lead">
 <h1 class="title">Projects</h1>
 <p class="dek">Applied AI verification research and systems/enterprise architecture. Build-time chips count each project's ledger entries by family.</p>
 </section>
+{workpaper_section}
 <section aria-labelledby="h-research"><h2 class="band" id="h-research">Research</h2>
 {project_rows(entries, site, page, "research")}</section>
 <section aria-labelledby="h-other"><h2 class="band" id="h-other">Systems &amp; enterprise work</h2>
@@ -738,7 +762,7 @@ def page_projects(entries, ctx):
         "Projects",
         body,
         ctx,
-        description="Applied AI verification research (GIN, SEAR, Receipts + Assay, Latch, Backstop) and systems/enterprise engineering (PriceRiot, QSR ERP, TunedIn).",
+        description="Applied AI verification research (GIN, SEAR, Receipts + Assay, Latch, Backstop, Diligence-Gate, Tieout) and systems/enterprise engineering (PriceRiot, QSR ERP, TunedIn).",
     )
 
 
@@ -857,6 +881,14 @@ def page_project(proj, entries, ctx):
         f'<p class="closed-note"><span class="lbl">Closed</span>{e(proj["closed_note"])}</p>'
         if proj.get("closed_note") else ""
     )
+    callout_banner = ""
+    if proj.get("callout"):
+        co = proj["callout"]
+        co_href = rel(page, co["href"])
+        callout_banner = (
+            f'<p class="callout-note"><span class="lbl">{e(co["label"])}</span>'
+            f'{e(co["text"])} <a class="mono small" href="{e(co_href)}">{e(co["link_label"])} &rarr;</a></p>'
+        )
 
     writeup_section = ""
     if proj.get("writeups"):
@@ -881,6 +913,7 @@ def page_project(proj, entries, ctx):
 <p class="tagline">{e(proj['subtitle'])}</p>
 {meta_line}
 <p class="wallnote">{strip(mine, hide_zero_unfinished=(proj.get("status") == "completed"))}</p>
+{callout_banner}
 {closed_banner}
 </section>
 <nav class="jump" aria-label="Sections"><ol>
@@ -1184,6 +1217,8 @@ def build_site(all_entries, site, build_date):
     pages["resume/index.html"] = page_resume(entries, ctx)
     pages["ai/index.html"] = page_ai(entries, ctx)
     html_pages = list(pages.keys())
+    if os.path.isfile(os.path.join(_REPO_ROOT, "assets", "tieout", "index.html")):
+        html_pages.append("tieout/index.html")
     pages["robots.txt"] = robots_txt(site)
     pages["sitemap.xml"] = sitemap_xml(site, html_pages, build_date)
     pages["ledger.json"] = ledger_json(entries, ctx, n_hidden)

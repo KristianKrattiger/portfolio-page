@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tieout · Click-to-Verify 10-K Credit Tearsheets</title>
+  <style>
+    body { margin:0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#f4f6f9; color:#111827; }
+    header { background:#0e1e34; color:#fff; padding:28px 24px; border-bottom:1px solid #223b5e; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    header h1 { margin:0 0 8px; font-size:24px; }
+    header p { margin:0; color:#cbd5e1; max-width:740px; font-size:14.5px; line-height:1.55; }
+    main { padding: 26px 24px 60px; }
+    .grid { display:grid; gap:16px; }
+    .card { background:#fff; border:1px solid #dde3ec; border-radius:10px; padding:18px 20px; box-shadow:0 1px 3px rgba(15,23,42,0.05); }
+    .card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+    .ticker { display:inline-block; font-family:Consolas,monospace; font-size:12px; font-weight:700; color:#1d4ed8; background:#e8f0fe; padding:2px 8px; border-radius:4px; margin-bottom:4px; }
+    .card h2 { margin:2px 0 4px; font-size:18px; color:#0e1e34; }
+    .sub { font-family:Consolas,monospace; font-size:12px; color:#526071; }
+    .mode { font-family:Consolas,monospace; font-size:11px; padding:3px 8px; border-radius:999px; background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:10px; margin:16px 0; padding:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; }
+    .k { font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:#64748b; }
+    .v { font-family:Consolas,monospace; font-size:15px; font-weight:700; margin-top:2px; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; padding:8px 14px; border-radius:6px; font-size:13px; font-weight:600; text-decoration:none; }
+    .btn-primary { background:#2563eb; color:#fff; }
+    .btn-primary:hover { background:#1d4ed8; }
+    .btn-secondary { background:#fff; color:#0e1e34; border:1px solid #cbd5e1; }
+    .btn-secondary:hover { background:#f8fafc; }
+    .note { margin-top:20px; font-size:12.5px; color:#526071; line-height:1.55; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>TIEOUT — Click-to-Verify Credit Tearsheets</h1>
+      <p>Every figure snaps directly to its SHA-256-pinned SEC EDGAR 10-K byte anchor. Every derived ratio exports as a live Excel formula over bound source cells. Unverified claims are withheld cleanly—never guessed or spliced with <code>[REDACTED]</code>—and excluded Exhibit 4.x/10.x indentures are logged transparently.</p>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <span class="ticker">UNIT</span>
+              <h2>Uniti Group Inc.</h2>
+              <div class="sub">Form 10-K · Filed 2026-03-02 · Acc 0001628280-26-013196</div>
+            </div>
+            <span class="mode">Strict Verify</span>
+          </div>
+          <div class="stats">
+            <div><div class="k">Admitted</div><div class="v">11/12 (91.7%)</div></div>
+            <div><div class="k">Cell-Bound</div><div class="v" style="color:#0f5f2e">5</div></div>
+            <div><div class="k">Formula-Checked</div><div class="v" style="color:#174ea6">3</div></div>
+            <div><div class="k">Span-Quoted</div><div class="v" style="color:#5b21b6">3</div></div>
+            <div><div class="k">Withheld</div><div class="v" style="color:#991b1b">1</div></div>
+            <div><div class="k">Not-Read Exhibits</div><div class="v" style="color:#92400e">3</div></div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="unit.html">Open Click-to-Verify Workpaper →</a>
+            <a class="btn btn-secondary" href="unit_tieout_workpaper.xlsx" download>↓ Audited Excel (.xlsx)</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <span class="ticker">RRC</span>
+              <h2>Range Resources Corp</h2>
+              <div class="sub">Form 10-K · Filed 2026-02-24 · Acc 0001193125-26-067292</div>
+            </div>
+            <span class="mode">Strict Verify</span>
+          </div>
+          <div class="stats">
+            <div><div class="k">Admitted</div><div class="v">11/13 (84.6%)</div></div>
+            <div><div class="k">Cell-Bound</div><div class="v" style="color:#0f5f2e">4</div></div>
+            <div><div class="k">Formula-Checked</div><div class="v" style="color:#174ea6">3</div></div>
+            <div><div class="k">Span-Quoted</div><div class="v" style="color:#5b21b6">4</div></div>
+            <div><div class="k">Withheld</div><div class="v" style="color:#991b1b">2</div></div>
+            <div><div class="k">Not-Read Exhibits</div><div class="v" style="color:#92400e">1</div></div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="rrc.html">Open Click-to-Verify Workpaper →</a>
+            <a class="btn btn-secondary" href="rrc_tieout_workpaper.xlsx" download>↓ Audited Excel (.xlsx)</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <span class="ticker">VSAT</span>
+              <h2>Viasat Inc</h2>
+              <div class="sub">Form 10-K · Filed 2026-05-29 · Acc 0001193125-26-248290</div>
+            </div>
+            <span class="mode">Strict Verify</span>
+          </div>
+          <div class="stats">
+            <div><div class="k">Admitted</div><div class="v">11/13 (84.6%)</div></div>
+            <div><div class="k">Cell-Bound</div><div class="v" style="color:#0f5f2e">6</div></div>
+            <div><div class="k">Formula-Checked</div><div class="v" style="color:#174ea6">2</div></div>
+            <div><div class="k">Span-Quoted</div><div class="v" style="color:#5b21b6">3</div></div>
+            <div><div class="k">Withheld</div><div class="v" style="color:#991b1b">2</div></div>
+            <div><div class="k">Not-Read Exhibits</div><div class="v" style="color:#92400e">1</div></div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="vsat.html">Open Click-to-Verify Workpaper →</a>
+            <a class="btn btn-secondary" href="vsat_tieout_workpaper.xlsx" download>↓ Audited Excel (.xlsx)</a>
+          </div>
+        </article></div>
+      <p class="note">Verified directly against raw SEC EDGAR 10-K filings. Hover any chip to inspect its source row/column; click to highlight the exact table cell or passage.</p>
+    </div>
+  </main>
+</body>
+</html>
