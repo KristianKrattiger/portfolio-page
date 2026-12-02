@@ -555,7 +555,7 @@
         {
           "slug": "part-2",
           "short_label": "Part 2: Gate v2.1, LoRA Forensics & Reserve (N = 55)",
-          "label": "Part 2 — Testing Our Own Gate Out-of-Sample: NLI Failure, Bimodal LoRA Forensics, and Prospective Reserve Confirmation",
+          "label": "Part 2 — Testing My Own Gate Out-of-Sample: NLI Failure, Bimodal LoRA Forensics, and Prospective Reserve Confirmation",
           "subtitle": "Phase 4a–4c calibration, 5.08B LoRA SVD, and Stage 5 PREREG_V2 sealed reserve test",
           "date": "2026-12-01",
           "summary": "DeBERTa-v3 NLI collapses (71–100% abstain); Gate v2.1 2-pass redaction restores synthesis and blocks 310 smuggled prose numbers; exact LoRA SVD reveals frozen routers + MLA kv_b_proj spikes + rank-4/5 memory gates; sealed N=55 reserve catches both H2_v2 non-replication and out-of-sample regex drift (13.3% -> 46.7% FA).",
