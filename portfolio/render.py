@@ -504,6 +504,32 @@ def home_finding_card(entry, ctx, page):
     )
 
 
+def live_workpapers_section(site, page, heading="Tieout"):
+    workpapers = site.get("live_workpapers") or []
+    if not workpapers:
+        return ""
+    cards = []
+    for wp in workpapers:
+        href = rel(page, wp["href"])
+        stamp = f' <span class="status-stamp">{e(wp["stamp"])}</span>' if wp.get("stamp") else ""
+        meta = f'<p class="seen">{e(wp["meta"])}</p>' if wp.get("meta") else ""
+        links = [f'<a href="{e(href)}">{e(wp.get("cta_label") or wp["title"])} &rarr;</a>']
+        if wp.get("related_project"):
+            rel_href = rel(page, f"projects/{wp['related_project']}/index.html")
+            links.append(f'<a href="{e(rel_href)}">{e(wp.get("related_label") or wp["related_project"])}</a>')
+        cards.append(
+            f'<div class="sheet">'
+            f'<div class="workpaper-head"><h3><a href="{e(href)}">{e(wp["title"])}</a></h3>{stamp}</div>'
+            f'<p>{e(wp["summary"])}</p>{meta}'
+            f'<p class="mono small">{" · ".join(links)}</p></div>'
+        )
+    return (
+        f'<section aria-labelledby="h-workpapers"><h2 class="band" id="h-workpapers">{e(heading)}</h2>'
+        + "".join(cards)
+        + "</section>"
+    )
+
+
 # ---------------------------------------------------------------- pages
 
 def page_home(entries, ctx):
@@ -535,13 +561,14 @@ def page_home(entries, ctx):
 <ul class="counts" aria-label="Entries by family and completed projects, computed at build time">{counts}</ul>
 <p class="wallnote">{completed_n} of {total_projects} projects completed · {len(entries)} public entries: {vc.get('LINKED', 0)} linked to a commit, {vc.get('AUTHOR-REPORTED', 0)} author-reported, {stale_n} stale, {disagree_n} where sources disagree. Counts are computed at build time.</p>
 </section>
+<section aria-labelledby="h-about"><h2 class="band" id="h-about">About &amp; capabilities</h2>
+<div class="sheet">{about_dl(site, page, ctx)}
+<p><a href="{rel(page, 'about/index.html')}">More: focus, next steps, and open threads</a> · <a href="{rel(page, 'resume/index.html')}">Printable Resume / CV</a></p></div></section>
+{live_workpapers_section(site, page)}
 <section aria-labelledby="h-research"><h2 class="band" id="h-research">Research</h2>
 {project_rows(entries, site, page, "research")}</section>
 <section aria-labelledby="h-other"><h2 class="band" id="h-other">Systems &amp; enterprise work</h2>
 {project_rows(entries, site, page, "other")}</section>
-<section aria-labelledby="h-about"><h2 class="band" id="h-about">About &amp; capabilities</h2>
-<div class="sheet">{about_dl(site, page, ctx)}
-<p><a href="{rel(page, 'about/index.html')}">More: focus, next steps, and open threads</a> · <a href="{rel(page, 'resume/index.html')}">Printable Resume / CV</a></p></div></section>
 <section aria-labelledby="h-new"><h2 class="band" id="h-new">Recent findings <a class="small" href="{rel(page, 'ledger/index.html')}">all {len(entries)} entries</a></h2>
 <div class="findings">{"".join(home_finding_card(x, ctx, page) for x in newest)}</div></section>
 """
@@ -723,35 +750,12 @@ def page_facet(entries, ctx, facet, value):
 def page_projects(entries, ctx):
     page = "projects/index.html"
     site = ctx.site
-    workpaper_section = ""
-    workpapers = site.get("live_workpapers") or []
-    if workpapers:
-        cards = []
-        for wp in workpapers:
-            href = rel(page, wp["href"])
-            stamp = f' <span class="status-stamp">{e(wp["stamp"])}</span>' if wp.get("stamp") else ""
-            meta = f'<p class="seen">{e(wp["meta"])}</p>' if wp.get("meta") else ""
-            links = [f'<a href="{e(href)}">{e(wp.get("cta_label") or wp["title"])} &rarr;</a>']
-            if wp.get("related_project"):
-                rel_href = rel(page, f"projects/{wp['related_project']}/index.html")
-                links.append(f'<a href="{e(rel_href)}">{e(wp.get("related_label") or wp["related_project"])}</a>')
-            cards.append(
-                f'<div class="sheet">'
-                f'<div class="workpaper-head"><h3><a href="{e(href)}">{e(wp["title"])}</a></h3>{stamp}</div>'
-                f'<p>{e(wp["summary"])}</p>{meta}'
-                f'<p class="mono small">{" · ".join(links)}</p></div>'
-            )
-        workpaper_section = (
-            '<section aria-labelledby="h-workpapers"><h2 class="band" id="h-workpapers">Live workpapers</h2>'
-            + "".join(cards)
-            + "</section>"
-        )
     body = f"""
 <section class="lead">
 <h1 class="title">Projects</h1>
 <p class="dek">Applied AI verification research and systems/enterprise architecture. Build-time chips count each project's ledger entries by family.</p>
 </section>
-{workpaper_section}
+{live_workpapers_section(site, page)}
 <section aria-labelledby="h-research"><h2 class="band" id="h-research">Research</h2>
 {project_rows(entries, site, page, "research")}</section>
 <section aria-labelledby="h-other"><h2 class="band" id="h-other">Systems &amp; enterprise work</h2>
