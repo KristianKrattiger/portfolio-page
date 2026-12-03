@@ -1087,22 +1087,88 @@
 {
   "id": "qsr-erp-extensions",
   "project": "qsr-erp",
-  "claim": "Extensions are written up and parked: a price simulation with a break-even check, a finance/BI layer, AI summaries that may only cite numbers from the database, business onboarding, real POS data, and hosting. None is built.",
-  "state": "DESIGN-ONLY",
+  "claim": "I scoped and delivered the pre-freeze extension tiers (E1, E2, and E6) on main: Screen 1.5 Price Simulation (/sales/price-sim) with category elasticities and break-even checks, a read-only Finance & BI layer (/bi/menu Kasavana-Smith matrix, /bi/overview P&L and KPIs, and /bi/live), and containerized Waitress hosting at qsr.krattiger.dev; E3 (AI summaries/Ask on branch ai-rec-query-layer), E4 (onboarding), and E5 (real Toast data) remain separate/parked.",
+  "state": "BUILT",
   "verification": "AUTHOR-REPORTED",
-  "as_of": "2026-11-16",
+  "as_of": "2026-12-02",
   "evidence": [
     {
       "repo": "ISDS454_QSR_ERP",
       "path": "docs/superpowers/specs/2026-11-16-extensions-plan.md",
-      "branch": "extensions-plan",
-      "sha": "35eec27",
+      "branch": "main",
+      "sha": "1e355f1",
       "tier": 2,
       "dirty": false,
-      "note": "Status: parked; built only if the required screens are on track"
+      "note": "extension tiers E1-E6 and pre-12/9 scope"
+    },
+    {
+      "repo": "ISDS454_QSR_ERP",
+      "path": "app/screens/s1_5_price_sim/simulate.py",
+      "branch": "main",
+      "sha": "bdbf0e0",
+      "tier": 1,
+      "dirty": false,
+      "note": "E1 pure-Python pricing elasticity and break-even simulation engine"
+    },
+    {
+      "repo": "ISDS454_QSR_ERP",
+      "path": "app/bi/db_ro.py",
+      "branch": "main",
+      "sha": "bdbf0e0",
+      "tier": 1,
+      "dirty": false,
+      "note": "E2 read-only SQLite BI connection (mode=ro) serving /bi/menu, /bi/overview, /bi/live"
     }
   ],
-  "does_not_show": "That any extension will be built. The plan itself makes them conditional on the required screens.",
+  "does_not_show": "Real restaurant Toast POS data (E5) or merged E3 AI summaries/Ask on main (E3 is on branch ai-rec-query-layer).",
+  "visibility": "public"
+},
+{
+  "id": "qsr-erp-sim-and-hosting",
+  "project": "qsr-erp",
+  "claim": "I built a three-part transaction simulation and hosting stack for demo and testing: pure-Python what-if pricing simulation (s1_5_price_sim/simulate.py), deterministic Toast-format CSV and SQLite generators (seedgen/sales.py, generate_demo_week.py with a deliberately broken CSV for import validation, and live_sim.py for multi-month/year CSVs and live store-hours orders), and hardened Docker + Waitress hosting behind hosted-caddy at qsr.krattiger.dev.",
+  "state": "BUILT",
+  "verification": "AUTHOR-REPORTED",
+  "as_of": "2026-12-02",
+  "evidence": [
+    {
+      "repo": "ISDS454_QSR_ERP",
+      "path": "scripts/live_sim.py",
+      "branch": "main",
+      "sha": "0e87fdf",
+      "tier": 1,
+      "dirty": false,
+      "note": "live store-hours order emitter to instance/qsr_erp.db and --csv multi-month/year generator"
+    },
+    {
+      "repo": "ISDS454_QSR_ERP",
+      "path": "scripts/generate_demo_week.py",
+      "branch": "main",
+      "sha": "1e355f1",
+      "tier": 1,
+      "dirty": false,
+      "note": "week-5 demo Toast CSVs (valid + broken missing Dining Option) and deliveries SQL"
+    },
+    {
+      "repo": "ISDS454_QSR_ERP",
+      "path": "infra/compose.qsr-erp.yaml",
+      "branch": "main",
+      "sha": "0e87fdf",
+      "tier": 1,
+      "dirty": false,
+      "note": "qsr-erp + qsr-live-sim containers on edge-net with cap_drop ALL and loopback-only port"
+    },
+    {
+      "repo": "ISDS454_QSR_ERP",
+      "path": "docs/hosting-runbook.md",
+      "branch": "main",
+      "sha": "bdbf0e0",
+      "tier": 2,
+      "dirty": false,
+      "note": "Beelink SER hosting runbook via hosted-caddy and Cloudflare Tunnel"
+    }
+  ],
+  "does_not_show": "Calibration against real restaurant POS receipts or 24/7 cloud uptime guarantees (hosted on my Beelink SER home node).",
   "visibility": "public"
 },
 {

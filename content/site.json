@@ -754,34 +754,36 @@
       "live_piece": true,
       "live_url": "https://qsr.krattiger.dev",
       "live_label": "Open live demo (qsr.krattiger.dev)",
-      "subtitle": "Relational SQLite ERP schema, fail-fast modular Flask framework, and team architecture lead",
-      "summary": "Architected the normalized SQLite data contract (sales, recipes, inventory, scheduling, double-booking trigger, reporting views), deterministic 4-week seed generator, and PBKDF2/RBAC/CSRF Flask screen loader for a multi-developer ERP team.",
-      "meta": "Architecture & Team Lead · SQLite / SQL · Flask · CSUF ISDS 454",
+      "subtitle": "Relational SQLite ERP, fail-fast Flask framework, pricing & synthetic transaction simulation, BI layer, and self-hosted demo",
+      "summary": "I architected the normalized SQLite schema, fail-fast Flask framework, and extension plan (E1–E6), then built the what-if pricing simulation layer, realistic synthetic Toast POS generators (4-week seed, week-5 demo/broken CSVs, multi-month CSV export, and live store-hours order simulator), read-only BI views, and hardened Docker/Waitress hosting at qsr.krattiger.dev.",
+      "meta": "Architecture & Team Lead · SQLite / SQL · Flask + Waitress · Pricing & Transaction Simulation · Docker + Caddy",
       "what_it_is_ids": [
         "qsr-erp-database",
         "qsr-erp-framework",
+        "qsr-erp-extensions",
+        "qsr-erp-sim-and-hosting",
         "qsr-erp-role"
       ],
       "case_study": {
-        "problem": "Multi-developer enterprise applications break down when teams write ad-hoc queries without enforced relational invariants, auth checks, or clean module boundaries. QSR ERP puts schema constraints, reporting views, auth/CSRF guards, and fail-fast screen registration in a single shared foundation.",
+        "problem": "Multi-developer enterprise applications break down without enforced relational invariants, auth/CSRF guards, realistic test data, and a clean separation between core coursework and optional extensions. I designed QSR ERP with strict SQLite constraints, a fail-fast screen loader, a tiered extension plan (E1–E6), deterministic pricing and synthetic Toast transaction simulators for demo and testing, and isolated self-hosting.",
         "flow": [
           {
-            "stage": "Propose / Submit",
-            "title": "Team Screen Modules & Operational POSTs",
-            "detail": "Independent feature folders register screens for sales imports, inventory/recipes, scheduling, and threshold alerts."
+            "stage": "Propose / Simulate",
+            "title": "Synthetic Toast POS & Pricing Scenarios",
+            "detail": "seedgen, generate_demo_week.py, and live_sim.py generate realistic weekday/hour-weighted pizza shop orders (valid, broken, multi-month CSVs, and live store-hours SQLite rows); Screen 1.5 models what-if price elasticity and break-even volume."
           },
           {
             "stage": "Deterministic Gate",
-            "title": "Fail-Fast Loader, Auth/CSRF & SQLite Triggers",
-            "detail": "Screen loader halts startup on broken modules; PBKDF2 login, role guards, and CSRF check every POST; SQLite constraints and triggers block double-booking."
+            "title": "Fail-Fast Loader, Auth/CSRF & Read-Only BI",
+            "detail": "The Flask loader halts startup on broken modules; PBKDF2/RBAC/CSRF check every POST; SQLite triggers block double-booking; app/bi/db_ro.py enforces mode=ro for BI and live_sim refuses writes to the committed seed DB."
           },
           {
-            "stage": "Commit / Refuse",
-            "title": "Transactional Ledger & Reporting Views",
-            "detail": "Commits valid operational rows and serves pre-joined SQL reporting views for team BI screens, or rejects invalid writes."
+            "stage": "Commit / Host",
+            "title": "Containerized Waitress at qsr.krattiger.dev",
+            "detail": "Runs as two hardened containers (qsr-erp + qsr-live-sim) on edge-net behind hosted-caddy and Cloudflare Tunnel with cap_drop ALL, no-new-privileges, and an isolated /app/instance/qsr_erp.db volume."
           }
         ],
-        "tradeoff": "The relational schema, reporting views, deterministic 4-week seed generator, and Flask framework are built on main (30 commits), while teammates' feature screens remain in progress ahead of feature freeze. All current rows are generated sample data, and parked extensions (break-even simulator, database-grounded AI summaries, live POS onboarding) remain design-only.",
+        "tradeoff": "On main (1e355f1), the relational schema, Flask framework, E1 Price Simulation (/sales/price-sim), E2 read-only BI layer (/bi/menu, /bi/overview, /bi/live), synthetic transaction generators, and E6 Beelink hosting are built and live. E3 (Claude API summaries/Ask on branch ai-rec-query-layer), E4 (business onboarding), and E5 (real Toast POS data) remain separate/parked, and all orders are synthetically generated rather than real restaurant sales.",
         "artifacts": [
           {
             "label": "SQLite schema, constraints & double-booking trigger",
@@ -792,39 +794,55 @@
             "entry_id": "qsr-erp-database"
           },
           {
-            "label": "SQL reporting views",
+            "label": "Extension plan (E1-E6 scope & pre-12/9 cutline)",
             "repo": "ISDS454_QSR_ERP",
             "branch": "main",
-            "sha": "72a912e",
-            "path": "db/views.sql",
-            "entry_id": "qsr-erp-database"
+            "sha": "1e355f1",
+            "path": "docs/superpowers/specs/2026-11-16-extensions-plan.md",
+            "entry_id": "qsr-erp-extensions"
           },
           {
-            "label": "Fail-fast Flask screen loader",
+            "label": "Pure-Python price elasticity & break-even simulator (E1)",
             "repo": "ISDS454_QSR_ERP",
             "branch": "main",
-            "sha": "72a912e",
-            "path": "app/framework/loader.py",
-            "entry_id": "qsr-erp-framework"
+            "sha": "bdbf0e0",
+            "path": "app/screens/s1_5_price_sim/simulate.py",
+            "entry_id": "qsr-erp-extensions"
           },
           {
-            "label": "PBKDF2 auth, role guards & CSRF",
+            "label": "Live store-hours order simulator & multi-month CSV generator",
             "repo": "ISDS454_QSR_ERP",
             "branch": "main",
-            "sha": "72a912e",
-            "path": "app/framework/auth.py",
-            "entry_id": "qsr-erp-framework"
+            "sha": "0e87fdf",
+            "path": "scripts/live_sim.py",
+            "entry_id": "qsr-erp-sim-and-hosting"
+          },
+          {
+            "label": "Demo-week valid/broken Toast CSV & delivery SQL generator",
+            "repo": "ISDS454_QSR_ERP",
+            "branch": "main",
+            "sha": "1e355f1",
+            "path": "scripts/generate_demo_week.py",
+            "entry_id": "qsr-erp-sim-and-hosting"
+          },
+          {
+            "label": "Containerized Waitress + live-sim Compose stack & hosting runbook (E6)",
+            "repo": "ISDS454_QSR_ERP",
+            "branch": "main",
+            "sha": "0e87fdf",
+            "path": "infra/compose.qsr-erp.yaml",
+            "entry_id": "qsr-erp-sim-and-hosting"
           }
         ]
       },
       "open_questions": [
         {
-          "q": "Do the required screens land before the feature freeze?",
+          "q": "Does the E3 AI summaries/Ask branch (ai-rec-query-layer) merge cleanly to main after the class submission, and will real Toast POS exports (E5) replace synthetic orders?",
           "ids": [
-            "qsr-erp-framework",
-            "qsr-erp-extensions"
+            "qsr-erp-extensions",
+            "qsr-erp-sim-and-hosting"
           ],
-          "resolves": "The team's screens merged to main."
+          "resolves": "Merging E3 after 12/9 and importing owner-consented Toast CSV exports."
         }
       ]
     },
