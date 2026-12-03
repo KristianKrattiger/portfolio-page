@@ -50,6 +50,12 @@
         "label": "Hosted Receipts ledgers (GitHub Pages)",
         "url": "https://kristiankrattiger.github.io/receipts/"
       }
+    ],
+    "qsr-erp": [
+      {
+        "label": "Live Corner Slice QSR ERP demo (qsr.krattiger.dev)",
+        "url": "https://qsr.krattiger.dev"
+      }
     ]
   },
   "live_workpapers": [
@@ -746,6 +752,8 @@
       "name": "QSR ERP",
       "group": "other",
       "live_piece": true,
+      "live_url": "https://qsr.krattiger.dev",
+      "live_label": "Open live demo (qsr.krattiger.dev)",
       "subtitle": "Relational SQLite ERP schema, fail-fast modular Flask framework, and team architecture lead",
       "summary": "Architected the normalized SQLite data contract (sales, recipes, inventory, scheduling, double-booking trigger, reporting views), deterministic 4-week seed generator, and PBKDF2/RBAC/CSRF Flask screen loader for a multi-developer ERP team.",
       "meta": "Architecture & Team Lead · SQLite / SQL · Flask · CSUF ISDS 454",

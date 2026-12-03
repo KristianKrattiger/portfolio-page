@@ -450,11 +450,21 @@ def project_row_html(p, entries, page):
     mine = [x for x in entries if x["project"] == p["slug"]]
     desc = p.get("summary") or p["subtitle"]
     meta_html = f'<span class="pmeta">{e(p["meta"])}</span>' if p.get("meta") else ""
+    proj_href = rel(page, "projects/" + p["slug"] + "/index.html")
+    live_stamp = ' <span class="status-stamp">Live demo</span>' if p.get("live_url") and p.get("status") != "completed" else ""
+    live_links = ""
+    if p.get("live_url"):
+        lbl = p.get("live_label") or p["live_url"]
+        live_links = (
+            f'<span class="pmeta">'
+            f'<a href="{e(p["live_url"])}" rel="noreferrer">{e(lbl)} &rarr;</a> · '
+            f'<a href="{e(proj_href)}">Case study &amp; ledger</a></span>'
+        )
     return (
         f'<li class="projrow"><div><div class="phead">'
-        f'<a class="pname" href="{rel(page, "projects/" + p["slug"] + "/index.html")}">{e(p["name"])}</a>'
-        f'{status_stamp(p)}</div>'
-        f'<span class="psub">{e(desc)}</span>{meta_html}</div>'
+        f'<a class="pname" href="{e(proj_href)}">{e(p["name"])}</a>'
+        f'{status_stamp(p)}{live_stamp}</div>'
+        f'<span class="psub">{e(desc)}</span>{meta_html}{live_links}</div>'
         f'{strip(mine, hide_zero_unfinished=(p.get("status") == "completed"))}</li>'
     )
 
@@ -901,6 +911,12 @@ def page_project(proj, entries, ctx):
         callout_banner = (
             f'<p class="callout-note"><span class="lbl">{e(co["label"])}</span>'
             f'{e(co["text"])} <a class="mono small" href="{e(co_href)}">{e(co["link_label"])} &rarr;</a></p>'
+        )
+    elif proj.get("live_url"):
+        lbl = proj.get("live_label") or proj["live_url"]
+        callout_banner = (
+            f'<p class="callout-note"><span class="lbl">Live demo</span>'
+            f'<a class="mono small" href="{e(proj["live_url"])}" rel="noreferrer">{e(lbl)} &rarr;</a></p>'
         )
 
     writeup_section = ""

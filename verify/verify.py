@@ -162,7 +162,7 @@ def check_linked_at_sha():
 
 
 URL_RE = re.compile(r"""(?:https?:)?//[^\s"'<>)]+""")
-ALLOWED_URL_PREFIXES = ("https://krattiger.dev", "https://github.com/KristianKrattiger",
+ALLOWED_URL_PREFIXES = ("https://krattiger.dev", "https://qsr.krattiger.dev", "https://github.com/KristianKrattiger",
                         "https://kristiankrattiger.github.io/receipts/",
                         "https://www.linkedin.com/in/kristiankratt/",
                         "http://www.w3.org/2000/svg", "http://www.sitemaps.org/schemas/sitemap/0.9")
