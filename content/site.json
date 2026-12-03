@@ -745,6 +745,7 @@
       "slug": "qsr-erp",
       "name": "QSR ERP",
       "group": "other",
+      "live_piece": true,
       "subtitle": "Relational SQLite ERP schema, fail-fast modular Flask framework, and team architecture lead",
       "summary": "Architected the normalized SQLite data contract (sales, recipes, inventory, scheduling, double-booking trigger, reporting views), deterministic 4-week seed generator, and PBKDF2/RBAC/CSRF Flask screen loader for a multi-developer ERP team.",
       "meta": "Architecture & Team Lead · SQLite / SQL · Flask · CSUF ISDS 454",

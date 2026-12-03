@@ -446,21 +446,27 @@ def status_stamp(proj):
     return ""
 
 
-def project_rows(entries, site, page, group):
+def project_row_html(p, entries, page):
+    mine = [x for x in entries if x["project"] == p["slug"]]
+    desc = p.get("summary") or p["subtitle"]
+    meta_html = f'<span class="pmeta">{e(p["meta"])}</span>' if p.get("meta") else ""
+    return (
+        f'<li class="projrow"><div><div class="phead">'
+        f'<a class="pname" href="{rel(page, "projects/" + p["slug"] + "/index.html")}">{e(p["name"])}</a>'
+        f'{status_stamp(p)}</div>'
+        f'<span class="psub">{e(desc)}</span>{meta_html}</div>'
+        f'{strip(mine, hide_zero_unfinished=(p.get("status") == "completed"))}</li>'
+    )
+
+
+def project_rows(entries, site, page, group, exclude_live=True):
     rows = []
     for p in site["projects"]:
         if p.get("group") != group:
             continue
-        mine = [x for x in entries if x["project"] == p["slug"]]
-        desc = p.get("summary") or p["subtitle"]
-        meta_html = f'<span class="pmeta">{e(p["meta"])}</span>' if p.get("meta") else ""
-        rows.append(
-            f'<li class="projrow"><div><div class="phead">'
-            f'<a class="pname" href="{rel(page, "projects/" + p["slug"] + "/index.html")}">{e(p["name"])}</a>'
-            f'{status_stamp(p)}</div>'
-            f'<span class="psub">{e(desc)}</span>{meta_html}</div>'
-            f'{strip(mine, hide_zero_unfinished=(p.get("status") == "completed"))}</li>'
-        )
+        if exclude_live and p.get("live_piece"):
+            continue
+        rows.append(project_row_html(p, entries, page))
     return '<ul class="projrows">' + "".join(rows) + "</ul>"
 
 
@@ -504,29 +510,32 @@ def home_finding_card(entry, ctx, page):
     )
 
 
-def live_workpapers_section(site, page, heading="Tieout"):
+def live_pieces_section(entries, site, page, heading="Live pieces"):
     workpapers = site.get("live_workpapers") or []
-    if not workpapers:
+    live_projects = [p for p in site["projects"] if p.get("live_piece")]
+    if not workpapers and not live_projects:
         return ""
-    cards = []
+    rows = []
     for wp in workpapers:
         href = rel(page, wp["href"])
         stamp = f' <span class="status-stamp">{e(wp["stamp"])}</span>' if wp.get("stamp") else ""
-        meta = f'<p class="seen">{e(wp["meta"])}</p>' if wp.get("meta") else ""
+        meta = f'<span class="pmeta">{e(wp["meta"])}</span>' if wp.get("meta") else ""
         links = [f'<a href="{e(href)}">{e(wp.get("cta_label") or wp["title"])} &rarr;</a>']
         if wp.get("related_project"):
             rel_href = rel(page, f"projects/{wp['related_project']}/index.html")
             links.append(f'<a href="{e(rel_href)}">{e(wp.get("related_label") or wp["related_project"])}</a>')
-        cards.append(
-            f'<div class="sheet">'
-            f'<div class="workpaper-head"><h3><a href="{e(href)}">{e(wp["title"])}</a></h3>{stamp}</div>'
-            f'<p>{e(wp["summary"])}</p>{meta}'
-            f'<p class="mono small">{" · ".join(links)}</p></div>'
+        rows.append(
+            f'<li class="projrow"><div><div class="phead">'
+            f'<a class="pname" href="{e(href)}">{e(wp["title"])}</a>{stamp}</div>'
+            f'<span class="psub">{e(wp["summary"])}</span>{meta}'
+            f'<span class="pmeta">{" · ".join(links)}</span></div>'
+            f'<span class="strip"></span></li>'
         )
+    for p in live_projects:
+        rows.append(project_row_html(p, entries, page))
     return (
-        f'<section aria-labelledby="h-workpapers"><h2 class="band" id="h-workpapers">{e(heading)}</h2>'
-        + "".join(cards)
-        + "</section>"
+        f'<section aria-labelledby="h-live"><h2 class="band" id="h-live">{e(heading)}</h2>'
+        + '<ul class="projrows">' + "".join(rows) + "</ul></section>"
     )
 
 
@@ -564,7 +573,7 @@ def page_home(entries, ctx):
 <section aria-labelledby="h-about"><h2 class="band" id="h-about">About &amp; capabilities</h2>
 <div class="sheet">{about_dl(site, page, ctx)}
 <p><a href="{rel(page, 'about/index.html')}">More: focus, next steps, and open threads</a> · <a href="{rel(page, 'resume/index.html')}">Printable Resume / CV</a></p></div></section>
-{live_workpapers_section(site, page)}
+{live_pieces_section(entries, site, page)}
 <section aria-labelledby="h-research"><h2 class="band" id="h-research">Research</h2>
 {project_rows(entries, site, page, "research")}</section>
 <section aria-labelledby="h-other"><h2 class="band" id="h-other">Systems &amp; enterprise work</h2>
@@ -755,7 +764,7 @@ def page_projects(entries, ctx):
 <h1 class="title">Projects</h1>
 <p class="dek">Applied AI verification research and systems/enterprise architecture. Build-time chips count each project's ledger entries by family.</p>
 </section>
-{live_workpapers_section(site, page)}
+{live_pieces_section(entries, site, page)}
 <section aria-labelledby="h-research"><h2 class="band" id="h-research">Research</h2>
 {project_rows(entries, site, page, "research")}</section>
 <section aria-labelledby="h-other"><h2 class="band" id="h-other">Systems &amp; enterprise work</h2>
