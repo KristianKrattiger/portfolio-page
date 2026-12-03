@@ -80,6 +80,11 @@ http://www.krattiger.dev {
 	}
 }
 
+# Corner Slice QSR ERP demo (hosted on edge-net via infra/compose.qsr-erp.yaml).
+http://qsr.krattiger.dev {
+	reverse_proxy qsr-erp:5000
+}
+
 # Future expansion example (add service to edge-net + hostname in Cloudflare Tunnel):
 # http://sear.yourdomain.com {
 # 	reverse_proxy sear-demo:8000
