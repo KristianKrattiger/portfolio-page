@@ -1888,5 +1888,27 @@
   ],
   "does_not_show": "Exhibit 4.x/10.x credit agreement ingestion, multi-filing LTM bridges (M4), or commercial analyst adoption.",
   "visibility": "public"
+},
+{
+  "id": "tieout-qwen4-dev20-math-only",
+  "project": "tieout",
+  "claim": "Calibrating local Qwen4-35B-A3B (UD-IQ4_XS via llama.cpp OpenAICompatibleProvider) on dev_20 lifted 3-issuer sweep admission from 85.29% (off) to 100.00% (40/40, low reasoning) and achieved 84.45% (239/283; 80.92% Turn-0 -> 10/49 Turn-1 rescues) across all 20 dev issuers under surgical MATH_ONLY_REPAIR_CODES, locking the m2-b2-freeze preregistration and H100 white-box probe harness (74 pytest passed, 1 skipped).",
+  "state": "MEASURED",
+  "verification": "LINKED",
+  "as_of": "2026-12-07",
+  "evidence": [
+    {"repo": "tieout", "path": "data/runs/qwen4_dev_sweep/summary.json", "branch": "exploratory-architecture-synthesis", "sha": "2c28859", "tier": 1, "dirty": false, "note": "3-issuer off vs low reasoning sweep (UNIT, RRC, VSAT)"},
+    {"repo": "tieout", "path": "data/runs/qwen4_schema_order_ab/summary.json", "branch": "exploratory-architecture-synthesis", "sha": "2c28859", "tier": 1, "dirty": false, "note": "4-issuer claims-first schema ordering A/B (53/60 = 88.33%)"},
+    {"repo": "tieout", "path": "data/runs/qwen4_dev20_math_only/summary.json", "branch": "exploratory-architecture-synthesis", "sha": "2c28859", "tier": 1, "dirty": false, "note": "20-issuer dev_20 run under surgical math_only repair (239/283 = 84.45%)"},
+    {"repo": "tieout", "path": "docs/M2_B2_PREREG.md", "branch": "exploratory-architecture-synthesis", "sha": "2c28859", "tier": 1, "dirty": false, "note": "binding M2-B2 preregistration at m2-b2-freeze"},
+    {"repo": "tieout", "path": "scripts/probe_qwen4_whitebox.py", "branch": "exploratory-architecture-synthesis", "sha": "2c28859", "tier": 1, "dirty": false, "note": "H100 white-box probe script for QSA/PLE/Router hooks"}
+  ],
+  "measurements": [
+    {"metric": "3-issuer dev sweep (reasoning off vs low)", "value": "off: 27/34 (79.41%) -> 29/34 (85.29%); low: 38/40 (95.00%) -> 40/40 (100.00%)", "denominator": "UNIT, RRC, VSAT paired runs on Qwen4-35B-A3B UD-IQ4_XS", "dataset": "data/splits/dev_20.json (3-issuer subset)", "synthetic": false, "system": "Qwen4-35B-A3B-GGUF (llama.cpp b13043), Tieout Layer 2", "date": "2026-12-07"},
+    {"metric": "Full dev_20 surgical math_only repair", "value": "Turn 0: 229/283 (80.92%); Turn 1: 10/49 math_only rescued -> 239/283 (84.45%); avg 207.1s/issuer", "denominator": "283 claims across 20 dev issuers (Turn-0 violations: 70 ID_UNKNOWN, 23 UNGROUNDED_ENTITY, 20 SMUGGLED_NUMBER, 14 MATH_MISMATCH, 8 MISSING_OPERAND)", "dataset": "data/splits/dev_20.json (20 issuers)", "synthetic": false, "system": "Qwen4-35B-A3B-GGUF, reasoning_effort=low, MATH_ONLY_REPAIR_CODES", "date": "2026-12-07"},
+    {"metric": "Claims-first schema ordering A/B", "value": "52/60 (86.67%) Turn 0 -> 53/60 (88.33%) final (1/7 Turn-1 rescue)", "denominator": "60 claims across 4 dev issuers (SVC 13/15, OGN 16/16, CYH 11/15, UNIT 13/14)", "dataset": "data/splits/dev_20.json (4-issuer subset)", "synthetic": false, "system": "Qwen4-35B-A3B-GGUF, claims before derived_metrics schema", "date": "2026-12-07"}
+  ],
+  "does_not_show": "Prospective M2-B2 evaluation on unseen reserve_v2_30.json or H100 white-box QSA/PLE/Router probe results (both preregistered/built at m2-b2-freeze, not yet executed).",
+  "visibility": "public"
 }
 ]

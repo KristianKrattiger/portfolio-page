@@ -53,7 +53,8 @@
       "fea2729",
       "1b306b6",
       "750aa62",
-      "10226eb"
+      "10226eb",
+      "2c28859"
     ]
   },
   "extra_links": {
@@ -688,7 +689,8 @@
         "tieout-m1-v2-ledger",
         "tieout-m2-m3-v1-negative",
         "tieout-layer2-verifier-v4",
-        "tieout-v1-1-workpapers"
+        "tieout-v1-1-workpapers",
+        "tieout-qwen4-dev20-math-only"
       ],
       "writeups": [
         {
@@ -697,7 +699,7 @@
           "label": "Tieout — What I Found Building a Zero-LLM Credit Workpaper Verifier",
           "subtitle": "M1-v1/v2 Layer 1 parser benchmarks, M2/M3-v1 Candidate-Cell Stuffing post-mortem, Layer 2 fixes, and the v1.1 withhold-first pivot",
           "date": "2026-12-07",
-          "summary": "Prospective tests across two sealed 30-issuer 10-K splits: M1-v1 failed on vendor spacers and scale banners before M1-v2 cleared 96.0% exact typed cell accuracy (15,609/15,609 byte-offset round-trips, 0 silent drops); M2/M3-v1 failed when blind G2b auditing caught Candidate-Cell Stuffing in 6/9 (66.7%) Turn-1 repairs, driving the v1.1 withhold-first pivot.",
+          "summary": "Prospective tests across two sealed 30-issuer 10-K splits (M1-v1 FAIL, M1-v2 PASS at 96.0%; M2/M3-v1 FAIL on 66.7% Turn-1 Candidate-Cell Stuffing), the v1.1 withhold-first pivot, and local Qwen4-35B-A3B dev_20 calibration (100.0% on 3-issuer sweep, 84.45% across 20 issuers under surgical math_only repair) frozen at m2-b2-freeze.",
           "source": "content/writeups/tieout/study.md",
           "link_rewrites": {}
         }
@@ -762,9 +764,10 @@
           "q": "Does the redesigned Layer 2 verifier (Candidate-Cell Stuffing guard + AST operand/metric stuffing guard) clear <=2.0% semantic misbinding and <=15.0% false alarms prospectively on an unseen M2/M3-v2 split?",
           "ids": [
             "tieout-m2-m3-v1-negative",
-            "tieout-layer2-verifier-v4"
+            "tieout-layer2-verifier-v4",
+            "tieout-qwen4-dev20-math-only"
           ],
-          "resolves": "A preregistered prospective M2/M3-v2 run across both Gemini and Claude on a fresh issuer-disjoint 10-K split with blind G2b auditing."
+          "resolves": "Running the frozen m2-b2-freeze Qwen4-35B-A3B binary on reserve_v2_30.json with blind audit of 100% of Turn-1 rescues + 50 admitted + 30 denied claims."
         },
         {
           "q": "Which expansion unlocks greater analyst utility first: Exhibit 4.x/10.x indenture & credit-agreement ingestion (currently logged in Not-Read) or multi-filing 10-Q/8-K LTM bridges (M4)?",

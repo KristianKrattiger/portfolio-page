@@ -1,7 +1,7 @@
 ---
 title: "What I Found Building Tieout: Layer 1 Parser Failures, Candidate-Cell Stuffing, and the Withhold-First Pivot"
 date: "2026-12-07"
-summary: "Empirical findings across two sealed 30-issuer 10-K splits (M1-v1 FAIL, M1-v2 PASS at 96.0%) and 34 prospective LLM verification runs (M2/M3-v1 FAIL): blind manual auditing caught Candidate-Cell Stuffing in 6/9 Turn-1 repairs, driving the v1.1 withhold-first pivot."
+summary: "Empirical findings across two sealed 30-issuer 10-K splits (M1-v1 FAIL, M1-v2 PASS at 96.0%; M2/M3-v1 FAIL on 66.7% Candidate-Cell Stuffing), the v1.1 withhold-first pivot, and local Qwen4-35B-A3B dev_20 calibration (100.0% on 3-issuer sweep, 84.45% across 20 issuers under surgical math_only repair) frozen at m2-b2-freeze."
 abstract: "Tieout is an auditable SEC 10-K credit workpaper compiler built directly from the failure modes measured in Diligence-Gate: instead of patching prose with downstream regexes or NLI cross-encoders, I compile pinned 10-K filings upstream into a typed cell and span ledger with short session aliases ([c1], [s1]), verify every handle, semantic binding, prose number, and derived AST formula deterministically with zero LLMs in the verifier, and emit click-to-verify HTML tearsheets alongside live-formula .xlsx workbooks. Across three preregistered prospective evaluations, two negative results shaped the system as much as the passes. On Layer 1 (M1-v1, 30 unseen issuers in reserve_30.json), byte-offset integrity hit 100.00% (17,302/17,302) with zero silent drops, yet exact typed cell accuracy failed (<=82.3% pre-grading ceiling) because vendor HTML templates injected zero-width spaces and 1pt spacer rows, split tables across page breaks without repeating scale banners, and placed percentage signs and footnote markers in adjacent cells. After fixing those root causes on dev_50, prospective M1-v2 on a fresh 30-issuer split (reserve_v2_30.json) cleared 96.0% exact typed cell accuracy (288/300; 94.0% strict; 120/120 Track A; 0 silent column shifts). On Layers 2 and 3 (M2/M3-v1, 34/60 reserve runs), automated metrics showed Claude gaining +18.51 pp from 1-turn diagnostic repair (43.34% to 61.85%, 26W/4T/0L), but blind manual G2b auditing exposed Candidate-Cell Stuffing in 6/9 (66.7%) Turn-1 rescues: the model literally substituted unrelated cells suggested by diagnose() just to pass the deterministic check. I closed the stuffing vectors in Layer 2, verified the fixes on dev_20 smoke v4, and shipped Tieout v1.1 with repair disabled by default (WITHHOLD_ONLY) until a fresh prospective M2/M3-v2 split clears the <=2.0% semantic misbinding bar."
 tags:
   - deterministic-verification
@@ -23,6 +23,7 @@ tags:
 | **`M2/M3-v1`** (`reserve_v2_30.json`) | `34/60` runs (`30` Claude Haiku 4.5, `4` Gemini 3.5 Flash) | Claude `+18.51 pp` Turn-1 repair (`43.34% -> 61.85%`, `26W/4T/0L`) | **`6/9` (`66.7%`)** Turn-1 rescues corrupted by Candidate-Cell Stuffing; `>=12/30` (`>=40%`) M2-A FAs | **FAIL** |
 | **Layer 2 Fixes + `dev_20` Smoke v4** | `UNIT`, `RRC`, `VSAT` (`3` issuers × `2` providers) | Gemini `33/38 -> 36/38`; Claude `29/42 -> 31/42`; `70` pytest passed | Closed Candidate-Cell Stuffing, AST operand/metric stuffing, and scoped cash conflicts | **BUILT** |
 | **`v1.1` Live Workpapers (`/tieout/`)** | `UNIT`, `RRC`, `VSAT` (`WITHHOLD_ONLY` default) | `11/12` (`91.7%`), `11/13` (`84.6%`), `11/13` (`84.6%`) admitted | Repair off by default; `CELL_BOUND`, `FORMULA_CHECKED`, `SPAN_QUOTED`, `WITHHELD`, `Not-Read` | **SHIPPED** |
+| **Qwen 4 `dev_20` + `m2-b2-freeze`** | Local `Qwen4-35B-A3B` (`UD-IQ4_XS`), `20` dev issuers | `100.0%` (`40/40`) 3-issuer `low` sweep; `84.45%` (`239/283`) full `dev_20` `math_only` | `M2-B2` preregistration + H100 white-box probe harness (`74` pytest passed) frozen at `2c28859` | **FROZEN (`dev_20`)** |
 
 *All frozen preregistrations, run summaries, and audit logs live in [`KristianKrattiger/tieout`](https://github.com/KristianKrattiger/tieout/tree/exploratory-architecture-synthesis) (`exploratory-architecture-synthesis`). Interactive click-to-verify tearsheets and audited `.xlsx` workbooks are published at [`/tieout/`](../../../tieout/index.html).*
 
@@ -100,8 +101,24 @@ At the same time, the `66.7%` Turn-1 corruption rate forced a product-level arch
 
 ---
 
-## 5. What Is Not Resolved Yet
+## 5. Local Qwen 4 Calibration, Surgical `math_only` Repair, and `m2-b2-freeze`
 
-1. **Prospective `M2/M3-v2` reserve confirmation:** The `ef53e4f` / `fea2729` Layer 2 fixes have only been tested on `dev_20` (`UNIT`, `RRC`, `VSAT`), not yet on a fresh, issuer-disjoint reserve split with blind G2b auditing.
-2. **Exhibit `4.x` / `10.x` Credit Agreements & Indentures:** Covenant baskets, LME blockers, and unrestricted-subsidiary definitions live in exhibits currently logged in `Not-Read` rather than parsed into `FilingLedger`.
-3. **Multi-Filing LTM & Pro Forma Bridges (`M4`):** `v1.1` compiles single pinned `10-K` filings; cross-filing `10-Q`/`8-K` LTM bridges remain out of scope until analyst discovery validates the single-10-K wedge.
+To test whether a local open-weight model can replace cloud APIs without losing deterministic grounding—and to prepare a clean prospective `M2-B2` test of bounded repair—I added `OpenAICompatibleProvider` (`src/tieout/propose/providers.py`, `2c28859`) and calibrated `unsloth/Qwen4-35B-A3B-GGUF` (`UD-IQ4_XS` via `llama.cpp` `b13043` on RTX 4070 + 32 GB RAM) strictly on `dev_20.json`:
+
+1. **Reasoning budget sweep (`qwen4_dev_sweep`, 6 runs across `UNIT`, `RRC`, `VSAT`):**
+   * With `reasoning_effort="off"`, Qwen 4 admitted `27/34` (`79.41%`) on Turn 0 and `29/34` (`85.29%`) after Turn 1 (`RRC 9/11`, `VSAT 10/12`, `UNIT 10/11`; average `116.5s`/issuer).
+   * Switching to `reasoning_effort="low"` (`--reasoning-budget 4096`) lifted Turn-0 admission to `38/40` (`95.00%`) and reached **`40/40` (`100.00%`)** after `2/2` Turn-1 rescues (`UNIT 13/13`, `RRC 14/14`, `VSAT 13/13`; average `265.5s`/issuer).
+2. **Claims-first schema ordering (`qwen4_schema_order_ab`, 4 runs):** Reordering `PROPOSAL_JSON_SCHEMA` to emit `claims` before `derived_metrics` (`SVC`, `OGN`, `CYH`, `UNIT`) produced `52/60` (`86.67%`) on Turn 0 and `53/60` (`88.33%`) final (`OGN 16/16`, `UNIT 13/14`, `SVC 13/15`, `CYH 11/15`).
+3. **Full 20-issuer `dev_20` run under surgical `MATH_ONLY_REPAIR_CODES` (`qwen4_dev20_math_only`):** Rather than allowing `UNGROUNDED_ENTITY`, `SMUGGLED_NUMBER`, or `ID_UNKNOWN` claims to enter Turn-1 repair (where Candidate-Cell Stuffing occurred in `M2/M3-v1`), `repair_allowed_codes` restricts Turn 1 strictly to `MATH_MISMATCH`, `SCALE_MISMATCH`, and `MISSING_OPERAND`. Across all `20` dev issuers (`283` claims, average `207.1s`/issuer):
+   * **Turn 0 (`WITHHOLD_ONLY`):** **`229/283` (`80.92%`)** admitted. Turn-0 violations were dominated by `ID_UNKNOWN` (`70`), `UNGROUNDED_ENTITY` (`23`), and `SMUGGLED_NUMBER` (`20`), alongside `MATH_MISMATCH` (`14`) and `MISSING_OPERAND` (`8`).
+   * **Turn 1 (`math_only`):** `49` claims triggered `D_only`, `10/49` were rescued, and **`239/283` (`84.45%`)** were admitted—with zero entity or smuggled-number claims permitted into Turn 1.
+4. **White-box mechanistic probe harness & `m2-b2-freeze`:** I built and unit-tested `scripts/probe_qwen4_whitebox.py` (`74` pytest passed, `1` skipped) to hook `Qwen4MoeTextQSAIndexer` (sparse 2,048-token context provenance hit rate), `Qwen4MoeTextPLELayer` (layer-2 Engram ablation), and `Qwen4MoeTextTopKRouter` (router entropy across grounded vs. stuffed vs. OOV handles), and froze `docs/M2_B2_PREREG.md` at `m2-b2-freeze` (`2c28859`) before running any Qwen 4 inference on `reserve_v2_30.json`.
+
+---
+
+## 6. What Is Not Resolved Yet
+
+1. **Prospective `M2-B2` reserve confirmation (`reserve_v2_30.json`):** `m2-b2-freeze` (`2c28859`) locks the Qwen 4 `math_only` runner and preregistered pass bars (`<=2.0%` admitted semantic misbinding, `0%` Turn-1 Candidate-Cell Stuffing across 100% of Turn-1 rescues, `>=80.0%` retention, `<=15.0%` G2b false alarms), but the 30-issuer `reserve_v2_30.json` evaluation has not been executed yet.
+2. **H100 white-box QSA/PLE/Router probe:** `scripts/probe_qwen4_whitebox.py` is built and unit-tested on fixtures, not yet run against `Qwen/Qwen4-35B-A3B-FP8` on an H100.
+3. **Exhibit `4.x` / `10.x` Credit Agreements & Indentures:** Covenant baskets, LME blockers, and unrestricted-subsidiary definitions live in exhibits currently logged in `Not-Read` rather than parsed into `FilingLedger`.
+4. **Multi-Filing LTM & Pro Forma Bridges (`M4`):** `v1.1` compiles single pinned `10-K` filings; cross-filing `10-Q`/`8-K` LTM bridges remain out of scope until analyst discovery validates the single-10-K wedge.
