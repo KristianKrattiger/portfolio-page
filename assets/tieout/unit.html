@@ -83,6 +83,7 @@ html, body {
 .dot-metric { background: #2563eb; }
 .dot-span { background: #7c3aed; }
 .dot-conflict { background: #d97706; }
+.dot-notread { background: #d97706; }
 .dot-withheld { background: #dc2626; }
 .meta-note { font-size: 12px; color: var(--muted); }
 .meta-note strong { color: var(--ink); }
@@ -195,7 +196,10 @@ html, body {
 
 .not-read-footer {
   margin-top: 24px; background: #fff; border: 1px solid var(--warn-border);
-  border-radius: 8px; padding: 14px 16px;
+  border-radius: 8px; padding: 14px 16px; transition: box-shadow 0.25s ease;
+}
+.not-read-footer.flash {
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.35);
 }
 .not-read-footer h3 {
   margin: 0 0 6px; font-size: 13px; color: var(--warn-ink); text-transform: uppercase;
@@ -308,8 +312,8 @@ html, body {
       <button type="button" class="filter-pill" data-filter="CELL_BOUND"><span class="dot dot-cell"></span>Cell-Bound (5)</button>
       <button type="button" class="filter-pill" data-filter="FORMULA_CHECKED"><span class="dot dot-metric"></span>Formula-Checked (3)</button>
       <button type="button" class="filter-pill" data-filter="SPAN_QUOTED"><span class="dot dot-span"></span>Span-Quoted (3)</button>
-      <button type="button" class="filter-pill" data-filter="CONFLICT_FLAGGED"><span class="dot dot-conflict"></span>Conflict (0)</button>
       <button type="button" class="filter-pill" data-filter="WITHHELD"><span class="dot dot-withheld"></span>Withheld (1)</button>
+      <button type="button" class="filter-pill jump-pill" data-jump="not-read-root" title="Jump to Not-Read Accounting"><span class="dot dot-notread"></span>Not-Read (3)</button>
     </div>
     <div class="meta-note">
       Admitted: <strong>11/12 (91.7%)</strong> ·
@@ -690,10 +694,25 @@ html, body {
       inspectCell(rawRef.getAttribute("data-tieout-ref"));
       return;
     }
-    const pill = ev.target.closest(".filter-pill");
+    const jump = ev.target.closest(".jump-pill[data-jump]");
+    if (jump) {
+      const target = document.getElementById(jump.dataset.jump);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        const box = target.querySelector(".not-read-footer");
+        if (box) {
+          box.classList.remove("flash");
+          void box.offsetWidth;
+          box.classList.add("flash");
+          setTimeout(() => box.classList.remove("flash"), 1400);
+        }
+      }
+      return;
+    }
+    const pill = ev.target.closest(".filter-pill[data-filter]");
     if (pill) {
       activeFilter = pill.dataset.filter;
-      document.querySelectorAll(".filter-pill").forEach(p => p.classList.toggle("active", p === pill));
+      document.querySelectorAll(".filter-pill[data-filter]").forEach(p => p.classList.toggle("active", p === pill));
       renderClaims();
     }
   });

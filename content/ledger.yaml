@@ -1794,5 +1794,99 @@
   ],
   "does_not_show": "A clean guardrail-passing verdict on deterministic survival (G1 and G2b failed out-of-sample), causal LoRA module attribution, or elimination of the Fireworks vs Paper Instruments serving-stack confound.",
   "visibility": "public"
+},
+{
+  "id": "tieout-m1-v1-negative",
+  "project": "tieout",
+  "claim": "Prospective M1-v1 testing of Tieout's Layer 1 SEC EDGAR parser on 30 unseen 10-K issuers (reserve_30.json) cleared M1-B byte-offset round-trip integrity (100.00%, 17,302/17,302) and M1-C zero silent drops (0/475 tables), but failed M1-A exact typed cell accuracy (<=82.3% pre-grading ceiling; 53/300 auto-flagged) due to zero-width space/1pt vendor spacers, missed scale banners and page-break continuations, and inline percentage/footnote/header-year leaks.",
+  "state": "NEGATIVE-RESULT",
+  "verification": "LINKED",
+  "as_of": "2026-12-01",
+  "evidence": [
+    {"repo": "tieout", "path": "docs/M1_PREREG.md", "branch": "exploratory-architecture-synthesis", "sha": "a6ab2a5", "tier": 1, "dirty": false, "note": "binding M1-v1 preregistration before reserve_30 evaluation"},
+    {"repo": "tieout", "path": "data/runs/m1_reserve/summary.json", "branch": "exploratory-architecture-synthesis", "sha": "0e7e5c7", "tier": 1, "dirty": false, "note": "frozen M1-v1 reserve_30 summary (17,302 cells+spans)"},
+    {"repo": "tieout", "path": "docs/M1_V1_VERDICT.md", "branch": "exploratory-architecture-synthesis", "sha": "0e7e5c7", "tier": 2, "dirty": false, "note": "preserved M1-v1 FAIL verdict and root-cause post-mortem"}
+  ],
+  "results": [
+    {"metric": "M1-B raw byte-offset round-trip integrity", "value": "100.00% (17,302/17,302 cells+spans; 30/30 bijective aliases) — PASS", "dataset": "data/splits/reserve_30.json (30 unseen 10-K issuers, SHA-256 927ff34f...)", "date": "2026-12-01"},
+    {"metric": "M1-C silent table/image drops", "value": "0 silent drops across 475 target tables and 2 target images — PASS", "dataset": "same", "date": "2026-12-01"},
+    {"metric": "M1-A exact typed cell accuracy (N=300)", "value": "FAIL (<=82.3% pre-grading OK ceiling; 53/300 auto-flagged; 888 placeholder_col_header vs 63 dev, 101 scale0_large_usd_debt vs 34 dev)", "dataset": "same", "date": "2026-12-01"}
+  ],
+  "does_not_show": "Layer 1 accuracy after fixing the three vendor-template and scale-banner root causes (tested prospectively on a fresh 30-issuer split in tieout-m1-v2-ledger).",
+  "visibility": "public"
+},
+{
+  "id": "tieout-m1-v2-ledger",
+  "project": "tieout",
+  "claim": "After fixing Track B spacer filtering, continuation scale propagation, and unit/footnote parsing on dev_50, prospective M1-v2 evaluation on a fresh 30-issuer reserve split (reserve_v2_30.json) cleared M1-B (100.00%, 15,609/15,609), M1-C (0 silent drops across 374 tables and 7 images), and M1-A (288/300 = 96.0% excluding 6 borderline period labels; 282/300 = 94.0% strict; 120/120 Track A; 0 silent column shifts).",
+  "state": "MEASURED",
+  "verification": "LINKED",
+  "as_of": "2026-12-01",
+  "evidence": [
+    {"repo": "tieout", "path": "docs/M1_V2_PREREG.md", "branch": "exploratory-architecture-synthesis", "sha": "0e7e5c7", "tier": 1, "dirty": false, "note": "binding M1-v2 preregistration before reserve_v2_30 evaluation"},
+    {"repo": "tieout", "path": "data/runs/m1_v2_reserve/summary.json", "branch": "exploratory-architecture-synthesis", "sha": "f21bc36", "tier": 1, "dirty": false, "note": "frozen M1-v2 reserve_v2_30 summary (15,609 cells+spans)"},
+    {"repo": "tieout", "path": "data/runs/m1_v2_reserve/m1_a_audit_300.json", "branch": "exploratory-architecture-synthesis", "sha": "f21bc36", "tier": 1, "dirty": false, "note": "300-cell stratified M1-A human audit"},
+    {"repo": "tieout", "path": "docs/M1_V2_VERDICT.md", "branch": "exploratory-architecture-synthesis", "sha": "f21bc36", "tier": 2, "dirty": false, "note": "M1-v2 PASS / CONDITIONAL verdict"}
+  ],
+  "measurements": [
+    {"metric": "M1-A exact typed cell accuracy (N=300 stratified)", "value": "96.0% (288/300; 94.0% = 282/300 strict period; 120/120 Track A; 0 silent column shifts)", "denominator": "300 stratified cells (60 A-BS, 60 A-CF, 90 B-FAC, 90 B-MAT) across 30 unseen issuers", "dataset": "data/splits/reserve_v2_30.json (SHA-256 24eb8de9...)", "synthetic": false, "system": "Tieout Layer 1 Track A (iXBRL) + Track B (HTML debt tables)", "date": "2026-12-01"},
+    {"metric": "M1-B byte-offset integrity & M1-C zero silent drops", "value": "100.00% (15,609/15,609 cells+spans; 30/30 bijective aliases); 0 silent drops across 374 tables + 7 images (109 explicit not_read)", "denominator": "15,609 ledger elements; 374 target tables; 7 target images", "dataset": "same", "synthetic": false, "system": "same", "date": "2026-12-01"},
+    {"metric": "Out-of-sample anomaly reduction vs M1-v1", "value": "scale0_large_usd_debt -82.2% (101->18); placeholder_col_header -87.3% (888->113); unlabeled_row -51.2% (121->59)", "denominator": "Full-corpus anomaly counts across 30 unseen issuers (reserve_30 vs reserve_v2_30)", "dataset": "reserve_30.json vs reserve_v2_30.json", "synthetic": false, "system": "same", "date": "2026-12-01"}
+  ],
+  "does_not_show": "Generalization to foreign 20-F/40-F filers, Exhibit 4.x/10.x indentures, or LLM claim-grounding accuracy (tested in tieout-m2-m3-v1-negative).",
+  "visibility": "public"
+},
+{
+  "id": "tieout-m2-m3-v1-negative",
+  "project": "tieout",
+  "claim": "Prospective M2/M3-v1 evaluation across 34/60 reserve runs (30 claude-haiku-4-5, 4 gemini-3.5-flash) failed both M3-C and M2-A: blind G2b auditing uncovered Candidate-Cell Stuffing in 6/9 (66.7%) audited Turn-1 Claude rescues (turning an apparent +18.51 pp automated D_only lift into a FAIL) and >=12/30 (>=40.0%) verifier false alarms alongside false-positive cash conflicts.",
+  "state": "NEGATIVE-RESULT",
+  "verification": "LINKED",
+  "as_of": "2026-12-01",
+  "evidence": [
+    {"repo": "tieout", "path": "docs/M2_M3_PREREG.md", "branch": "exploratory-architecture-synthesis", "sha": "9b0d48d", "tier": 1, "dirty": false, "note": "binding M2/M3-v1 preregistration"},
+    {"repo": "tieout", "path": "data/runs/m2_m3_reserve/summary.json", "branch": "exploratory-architecture-synthesis", "sha": "ef53e4f", "tier": 1, "dirty": false, "note": "frozen 34/60 reserve run summary (26 Gemini runs halted by quota)"},
+    {"repo": "tieout", "path": "data/runs/m2_m3_reserve/m2_g2b_audit.json", "branch": "exploratory-architecture-synthesis", "sha": "ef53e4f", "tier": 1, "dirty": false, "note": "blind G2b audit (30 denied + 50 admitted claims)"},
+    {"repo": "tieout", "path": "docs/M2_M3_V1_VERDICT.md", "branch": "exploratory-architecture-synthesis", "sha": "ef53e4f", "tier": 2, "dirty": false, "note": "preserved M2/M3-v1 FAIL verdict and 4 root causes"}
+  ],
+  "results": [
+    {"metric": "M3-C Turn-1 D_only repair semantic corruption", "value": "FAIL — 6/9 (66.7%) audited Turn-1 Claude rescues corrupted by Candidate-Cell Stuffing (vs <=2.0% ceiling), despite +18.51 pp automated lift (43.34% -> 61.85%, 26W/4T/0L)", "dataset": "data/runs/m2_m3_reserve/ (30 claude-haiku-4-5, 4 gemini-3.5-flash)", "date": "2026-12-01"},
+    {"metric": "M2-A denied-claim false-alarm rate (N=30)", "value": "FAIL — >=12/30 (>=40.0%) false alarms (vs <=15.0% bar) from entity-swap post-modifier/plural bugs and anti-smuggling period/space-% gaps", "dataset": "data/runs/m2_m3_reserve/m2_g2b_audit.json", "date": "2026-12-01"},
+    {"metric": "Stage 2.4 cross-table conflict precision", "value": "FAIL — both audited Gemini cash conflicts (EHC #36, BYD #41) were false positives comparing ending cash against beginning cash or cash-flow change rows", "dataset": "same", "date": "2026-12-01"}
+  ],
+  "does_not_show": "Prospective M2/M3-v2 reserve pass rate after fixing the four verifier root causes (only dev_20 smoke v4 has run since the fixes).",
+  "visibility": "public"
+},
+{
+  "id": "tieout-layer2-verifier-v4",
+  "project": "tieout",
+  "claim": "Built and unit-tested Layer 2 zero-LLM verification fixes closing Candidate-Cell Stuffing, AST operand and metric stuffing, unscoped cash conflict false positives, and Bookkeeper/anti-smuggling false-alarm bugs (70 pytest passed, 1 skipped), verified on 3-issuer dev_20 smoke v4 (UNIT, RRC, VSAT).",
+  "state": "BUILT",
+  "verification": "LINKED",
+  "as_of": "2026-12-02",
+  "evidence": [
+    {"repo": "tieout", "path": "src/tieout/verify/bookkeeper.py", "branch": "exploratory-architecture-synthesis", "sha": "fea2729", "tier": 1, "dirty": false, "note": "entity-swap, AST operand, and metric stuffing guards"},
+    {"repo": "tieout", "path": "src/tieout/verify/diagnose.py", "branch": "exploratory-architecture-synthesis", "sha": "fea2729", "tier": 1, "dirty": false, "note": "Candidate-Cell Stuffing guard in diagnose()"},
+    {"repo": "tieout", "path": "tests/test_verify_kernel.py", "branch": "exploratory-architecture-synthesis", "sha": "fea2729", "tier": 1, "dirty": false, "note": "adversarial verification regression tests"},
+    {"repo": "tieout", "path": "data/runs/m2_dev_smoke_v4/summary.json", "branch": "exploratory-architecture-synthesis", "sha": "fea2729", "tier": 1, "dirty": false, "note": "3-issuer dual-provider dev smoke v4 (33/38 -> 36/38 Gemini, 29/42 -> 31/42 Claude)"}
+  ],
+  "does_not_show": "Out-of-sample M2/M3-v2 reserve confirmation on unseen issuers (not yet run; repair remains off by default until M2-B2 passes).",
+  "visibility": "public"
+},
+{
+  "id": "tieout-v1-1-workpapers",
+  "project": "tieout",
+  "claim": "Shipped Tieout v1.1 withhold-first default (repair_enabled=False) and Layer 3 static click-to-verify HTML tearsheets plus live-formula .xlsx workbooks for UNIT (11/12 admitted), RRC (11/13 admitted), and VSAT (11/13 admitted) with CELL_BOUND, FORMULA_CHECKED, SPAN_QUOTED, CONFLICT_FLAGGED, WITHHELD, and Not-Read accounting.",
+  "state": "BUILT",
+  "verification": "LINKED",
+  "as_of": "2026-12-02",
+  "evidence": [
+    {"repo": "tieout", "path": "src/tieout/export/viewer.py", "branch": "exploratory-architecture-synthesis", "sha": "10226eb", "tier": 1, "dirty": false, "note": "standalone split-pane click-to-verify HTML viewer + Not-Read jump pill"},
+    {"repo": "tieout", "path": "src/tieout/export/excel.py", "branch": "exploratory-architecture-synthesis", "sha": "1b306b6", "tier": 1, "dirty": false, "note": "live-formula audited .xlsx workbook exporter"},
+    {"repo": "tieout", "path": "src/tieout/export/bundle.py", "branch": "exploratory-architecture-synthesis", "sha": "1b306b6", "tier": 1, "dirty": false, "note": "WorkpaperBundle JSON schema and honest trust-badge mapping"},
+    {"repo": "tieout", "path": "docs/TIEOUT_PRODUCT_ARCHITECTURE.md", "branch": "exploratory-architecture-synthesis", "sha": "750aa62", "tier": 2, "dirty": false, "note": "v1.1.1 architecture spec matching shipped code"}
+  ],
+  "does_not_show": "Exhibit 4.x/10.x credit agreement ingestion, multi-filing LTM bridges (M4), or commercial analyst adoption.",
+  "visibility": "public"
 }
 ]

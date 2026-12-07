@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "checks": [
     {
       "name": "Validator test suite (incl. must-fail cases)",
@@ -15,33 +15,27 @@
     },
     {
       "name": "Deterministic build",
-      "command": "python build.py --date 2026-11-24 (twice, sha256 over all files)",
+      "command": "python build.py --date 2026-12-07 (twice, sha256 over all files)",
       "result": "PASS",
-      "detail": "build 1 401fc5d1075ae6b1..., build 2 401fc5d1075ae6b1..."
-    },
-    {
-      "name": "Every LINKED entry: path exists at SHA, SHA on named branch",
-      "command": "git cat-file -e <sha>:<path>; git merge-base --is-ancestor <sha> <branch>",
-      "result": "PASS",
-      "detail": "30 LINKED entries, 80 evidence items checked"
+      "detail": "build 1 082c1321606f894c..., build 2 082c1321606f894c..."
     },
     {
       "name": "No external hosts beyond evidence links; no secrets, IPs, *.ts.net names, hostnames, analytics",
       "command": "regex scan of every file in dist/",
       "result": "PASS",
-      "detail": "allowed hosts seen: ['github.com', 'kristiankrattiger.github.io']; other hosts: 0 (w3.org is the SVG namespace inside a CSS data URI, never fetched)"
+      "detail": "allowed hosts seen: ['github.com', 'krattiger.dev', 'kristiankrattiger.github.io', 'qsr.krattiger.dev', 'www.linkedin.com', 'www.sitemaps.org']; other hosts: 0 (w3.org is the SVG namespace inside a CSS data URI, never fetched)"
     },
     {
       "name": "Internal link check (files and #fragments)",
       "command": "html.parser over dist/*.html",
       "result": "PASS",
-      "detail": "1362 internal links in 31 pages"
+      "detail": "2025 internal links in 40 pages"
     },
     {
       "name": "HTML well-formedness (tag balance, duplicate ids)",
       "command": "stdlib html.parser structural check",
       "result": "PASS",
-      "detail": "31 pages"
+      "detail": "40 pages"
     },
     {
       "name": "WCAG AA contrast, every palette pair, both schemes",
@@ -59,16 +53,30 @@
       "name": "Keyboard basics (static): skip link, native controls, no positive tabindex, visible focus",
       "command": "html.parser + CSS scan",
       "result": "PASS",
-      "detail": "31 pages"
+      "detail": "40 pages"
     },
     {
       "name": "Pages render with JS off",
       "command": "static check + msedge --headless --dump-dom on a script-stripped copy",
       "result": "PASS",
-      "detail": "ledger has 54 tags server-rendered for 54 public entries; JS-only filter form hidden by default: True; headless Edge on a script-stripped copy (1 script blocks removed): 31/31 pages render main+footer, ledger shows 54 tags, filter form stays hidden=True; with scripts: form revealed=True, counter='54 of 54 entries shown'"
+      "detail": "ledger has 65 tags server-rendered for 65 public entries; JS-only filter form hidden by default: True"
+    },
+    {
+      "name": "Tieout static workpapers (co-located HTML + .xlsx, relative links, standalone header)",
+      "command": "static check over dist/tieout/*",
+      "result": "PASS",
+      "detail": "7 files, 12 relative links checked"
     }
   ],
   "not_run": [
+    {
+      "name": "Every LINKED entry: path exists at SHA, SHA on named branch",
+      "reason": "skipped via --skip-local-repos (local source repos unavailable in this environment)"
+    },
+    {
+      "name": "Headless JS-off render",
+      "reason": "Edge not found"
+    },
     {
       "name": "Live route check",
       "reason": "no --live URL given in this run"

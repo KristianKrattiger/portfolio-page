@@ -21,7 +21,8 @@
     "GIN": "https://github.com/KristianKrattiger/GIN",
     "receipts": "https://github.com/KristianKrattiger/receipts",
     "PriceRiot": "https://github.com/KristianKrattiger/PriceRiot",
-    "diligence-gate": "https://github.com/KristianKrattiger/diligence-gate"
+    "diligence-gate": "https://github.com/KristianKrattiger/diligence-gate",
+    "tieout": "https://github.com/KristianKrattiger/tieout"
   },
   "linkable_shas": {
     "GIN": [
@@ -42,6 +43,17 @@
       "7492d5f",
       "a1acb35",
       "cce0977"
+    ],
+    "tieout": [
+      "a6ab2a5",
+      "0e7e5c7",
+      "f21bc36",
+      "9b0d48d",
+      "ef53e4f",
+      "fea2729",
+      "1b306b6",
+      "750aa62",
+      "10226eb"
     ]
   },
   "extra_links": {
@@ -66,8 +78,8 @@
       "summary": "Self-contained credit workpapers for UNIT, RRC, and VSAT where every figure snaps to its SHA-256-pinned SEC EDGAR 10-K byte offset, every derived ratio exports as a live Excel formula (.xlsx), and excluded indentures are logged transparently.",
       "meta": "3 issuers (UNIT · RRC · VSAT) · Raw EDGAR Byte Inspector · Audited .xlsx Downloads",
       "cta_label": "Open /tieout/ workpapers",
-      "related_project": "diligence-gate",
-      "related_label": "Motivating study: Diligence-Gate"
+      "related_project": "tieout",
+      "related_label": "Project & findings: Tieout"
     }
   ],
   "projects": [
@@ -660,6 +672,113 @@
             "diligence-gate-nli-negative"
           ],
           "resolves": "A clean ingestion-normalized verifier evaluated prospectively on a fresh issuer-disjoint SEC split."
+        }
+      ],
+      "group": "research"
+    },
+    {
+      "slug": "tieout",
+      "name": "Tieout",
+      "status": "in-progress",
+      "status_label": "v1.1 Shipped (Withhold-First)",
+      "callout": {
+        "label": "Live Workpapers",
+        "text": "Interactive click-to-verify 10-K credit tearsheets and live-formula .xlsx workbooks for UNIT, RRC, and VSAT are published directly on this site (withhold-first default, Not-Read exhibit accounting).",
+        "link_label": "Open live Tieout credit tearsheets (/tieout/)",
+        "href": "tieout/"
+      },
+      "subtitle": "Auditable SEC 10-K credit workpaper compiler — typed filing ledger, zero-LLM verification kernel, and click-to-verify Excel/HTML export",
+      "summary": "Compiles pinned SEC EDGAR 10-K filings into a typed cell/span ledger with short session aliases, verifies every handle, semantic binding, prose number, and derived AST formula deterministically without an LLM in the verifier, and emits click-to-verify tearsheets plus live-formula .xlsx workbooks.",
+      "meta": "v1.1 · Python 3.12 · SEC EDGAR (iXBRL + HTML Track B) · Gemini 3.5 Flash / Claude Haiku 4.5 · openpyxl",
+      "what_it_is_ids": [
+        "tieout-m1-v1-negative",
+        "tieout-m1-v2-ledger",
+        "tieout-m2-m3-v1-negative",
+        "tieout-layer2-verifier-v4",
+        "tieout-v1-1-workpapers"
+      ],
+      "writeups": [
+        {
+          "slug": "study",
+          "short_label": "Empirical Findings & v1.1 Architecture",
+          "label": "Tieout — What I Found Building a Zero-LLM Credit Workpaper Verifier",
+          "subtitle": "M1-v1/v2 Layer 1 parser benchmarks, M2/M3-v1 Candidate-Cell Stuffing post-mortem, Layer 2 fixes, and the v1.1 withhold-first pivot",
+          "date": "2026-12-07",
+          "summary": "Prospective tests across two sealed 30-issuer 10-K splits: M1-v1 failed on vendor spacers and scale banners before M1-v2 cleared 96.0% exact typed cell accuracy (15,609/15,609 byte-offset round-trips, 0 silent drops); M2/M3-v1 failed when blind G2b auditing caught Candidate-Cell Stuffing in 6/9 (66.7%) Turn-1 repairs, driving the v1.1 withhold-first pivot.",
+          "source": "content/writeups/tieout/study.md",
+          "link_rewrites": {}
+        }
+      ],
+      "case_study": {
+        "problem": "Generic RAG wrappers on SEC filings smuggle 26–30% of prose numbers outside citations, silently pick one side of balance-sheet vs. footnote debt conflicts, and mix thousands/millions scales. Analysts have to re-check every figure manually.",
+        "flow": [
+          {
+            "stage": "Propose",
+            "title": "Typed FilingLedger + Short Aliases",
+            "detail": "Layer 1 parses pinned 10-K iXBRL (Track A) and HTML debt tables (Track B) into typed cells/spans with exact byte offsets and exposes bijective short handles ([c1], [s1]) to the LLM credit proposer."
+          },
+          {
+            "stage": "Deterministic Gate",
+            "title": "Zero-LLM Verification Kernel",
+            "detail": "Layer 2 expands aliases, checks semantic row/col/period/scale bindings, evaluates DerivedMetricAST formulas with Decimal math, blocks smuggled prose numbers, and tags cross-table conflicts."
+          },
+          {
+            "stage": "Commit / Audit",
+            "title": "Withhold-First Tearsheets & .xlsx",
+            "detail": "Layer 3 emits standalone split-pane HTML tearsheets with honest trust badges (CELL_BOUND, FORMULA_CHECKED, SPAN_QUOTED, CONFLICT_FLAGGED, WITHHELD), Not-Read exhibit accounting, and live-formula .xlsx workbooks."
+          }
+        ],
+        "tradeoff": "Enabling 1-turn D_only repair initially appeared to lift Claude retention by +18.51 pp on reserve_v2_30, until blind manual G2b auditing revealed Candidate-Cell Stuffing in 6/9 (66.7%) Turn-1 rescues. Tieout v1.1 disables repair by default (WITHHOLD_ONLY) until a prospective M2/M3-v2 test clears the <=2.0% semantic misbinding bar.",
+        "artifacts": [
+          {
+            "label": "M1-v1 FAIL verdict (reserve_30)",
+            "repo": "tieout",
+            "branch": "exploratory-architecture-synthesis",
+            "sha": "0e7e5c7",
+            "path": "docs/M1_V1_VERDICT.md",
+            "entry_id": "tieout-m1-v1-negative"
+          },
+          {
+            "label": "M1-v2 PASS verdict (reserve_v2_30)",
+            "repo": "tieout",
+            "branch": "exploratory-architecture-synthesis",
+            "sha": "f21bc36",
+            "path": "docs/M1_V2_VERDICT.md",
+            "entry_id": "tieout-m1-v2-ledger"
+          },
+          {
+            "label": "M2/M3-v1 FAIL verdict (Candidate-Cell Stuffing)",
+            "repo": "tieout",
+            "branch": "exploratory-architecture-synthesis",
+            "sha": "ef53e4f",
+            "path": "docs/M2_M3_V1_VERDICT.md",
+            "entry_id": "tieout-m2-m3-v1-negative"
+          },
+          {
+            "label": "v1.1.1 Architecture & HTML/Excel exporter",
+            "repo": "tieout",
+            "branch": "exploratory-architecture-synthesis",
+            "sha": "10226eb",
+            "path": "src/tieout/export/viewer.py",
+            "entry_id": "tieout-v1-1-workpapers"
+          }
+        ]
+      },
+      "open_questions": [
+        {
+          "q": "Does the redesigned Layer 2 verifier (Candidate-Cell Stuffing guard + AST operand/metric stuffing guard) clear <=2.0% semantic misbinding and <=15.0% false alarms prospectively on an unseen M2/M3-v2 split?",
+          "ids": [
+            "tieout-m2-m3-v1-negative",
+            "tieout-layer2-verifier-v4"
+          ],
+          "resolves": "A preregistered prospective M2/M3-v2 run across both Gemini and Claude on a fresh issuer-disjoint 10-K split with blind G2b auditing."
+        },
+        {
+          "q": "Which expansion unlocks greater analyst utility first: Exhibit 4.x/10.x indenture & credit-agreement ingestion (currently logged in Not-Read) or multi-filing 10-Q/8-K LTM bridges (M4)?",
+          "ids": [
+            "tieout-v1-1-workpapers"
+          ],
+          "resolves": "Analyst discovery interviews using the live UNIT, RRC, and VSAT click-to-verify workpapers."
         }
       ],
       "group": "research"
