@@ -451,13 +451,17 @@ def project_row_html(p, entries, page):
     desc = p.get("summary") or p["subtitle"]
     meta_html = f'<span class="pmeta">{e(p["meta"])}</span>' if p.get("meta") else ""
     proj_href = rel(page, "projects/" + p["slug"] + "/index.html")
-    live_stamp = ' <span class="status-stamp">Live demo</span>' if p.get("live_url") and p.get("status") != "completed" else ""
+    live_stamp_lbl = p.get("live_stamp") or "Live demo"
+    live_stamp = f' <span class="status-stamp">{e(live_stamp_lbl)}</span>' if p.get("live_url") and p.get("status") != "completed" else ""
     live_links = ""
     if p.get("live_url"):
         lbl = p.get("live_label") or p["live_url"]
+        lu = p["live_url"]
+        live_href = lu if lu.startswith(("http://", "https://")) else rel(page, lu)
+        ext_rel = ' rel="noreferrer"' if lu.startswith(("http://", "https://")) else ""
         live_links = (
             f'<span class="pmeta">'
-            f'<a href="{e(p["live_url"])}" rel="noreferrer">{e(lbl)} &rarr;</a> · '
+            f'<a href="{e(live_href)}"{ext_rel}>{e(lbl)} &rarr;</a> · '
             f'<a href="{e(proj_href)}">Case study &amp; ledger</a></span>'
         )
     return (

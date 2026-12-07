@@ -17,7 +17,7 @@
       "name": "Deterministic build",
       "command": "python build.py --date 2026-12-07 (twice, sha256 over all files)",
       "result": "PASS",
-      "detail": "build 1 082c1321606f894c..., build 2 082c1321606f894c..."
+      "detail": "build 1 11f580b1ab71de85..., build 2 11f580b1ab71de85..."
     },
     {
       "name": "No external hosts beyond evidence links; no secrets, IPs, *.ts.net names, hostnames, analytics",
@@ -29,7 +29,7 @@
       "name": "Internal link check (files and #fragments)",
       "command": "html.parser over dist/*.html",
       "result": "PASS",
-      "detail": "2025 internal links in 40 pages"
+      "detail": "2023 internal links in 40 pages"
     },
     {
       "name": "HTML well-formedness (tag balance, duplicate ids)",

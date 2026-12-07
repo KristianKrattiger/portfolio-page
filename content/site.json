@@ -70,18 +70,7 @@
       }
     ]
   },
-  "live_workpapers": [
-    {
-      "title": "Tieout — Click-to-Verify Credit Tearsheets",
-      "stamp": "Live static route",
-      "href": "tieout/",
-      "summary": "Self-contained credit workpapers for UNIT, RRC, and VSAT where every figure snaps to its SHA-256-pinned SEC EDGAR 10-K byte offset, every derived ratio exports as a live Excel formula (.xlsx), and excluded indentures are logged transparently.",
-      "meta": "3 issuers (UNIT · RRC · VSAT) · Raw EDGAR Byte Inspector · Audited .xlsx Downloads",
-      "cta_label": "Open /tieout/ workpapers",
-      "related_project": "tieout",
-      "related_label": "Project & findings: Tieout"
-    }
-  ],
+  "live_workpapers": [],
   "projects": [
     {
       "slug": "gin",
@@ -679,6 +668,10 @@
     {
       "slug": "tieout",
       "name": "Tieout",
+      "live_piece": true,
+      "live_url": "tieout/",
+      "live_label": "Open static live workpapers (/tieout/)",
+      "live_stamp": "Live static route",
       "status": "in-progress",
       "status_label": "v1.1 Shipped (Withhold-First)",
       "callout": {
