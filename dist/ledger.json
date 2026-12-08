@@ -12,10 +12,10 @@
       "BLOCKED": 1,
       "NOT-DONE": 3,
       "KILLED": 1,
-      "NEGATIVE-RESULT": 19
+      "NEGATIVE-RESULT": 20
     },
     "by_verification": {
-      "LINKED": 43,
+      "LINKED": 44,
       "AUTHOR-REPORTED": 23
     },
     "stale": 9
@@ -2541,7 +2541,7 @@
     {
       "as_of": "2026-12-07",
       "claim": "Calibrating local Qwen4-35B-A3B (UD-IQ4_XS via llama.cpp OpenAICompatibleProvider) on dev_20 lifted 3-issuer sweep admission from 85.29% (off) to 100.00% (40/40, low reasoning) and achieved 84.45% (239/283; 80.92% Turn-0 -> 10/49 Turn-1 rescues) across all 20 dev issuers under surgical MATH_ONLY_REPAIR_CODES, locking the m2-b2-freeze preregistration and H100 white-box probe harness (74 pytest passed, 1 skipped).",
-      "does_not_show": "Prospective M2-B2 evaluation on unseen reserve_v2_30.json or H100 white-box QSA/PLE/Router probe results (both preregistered/built at m2-b2-freeze, not yet executed).",
+      "does_not_show": "Prospective M2-B2 evaluation on unseen reserve_v2_30.json (tested in tieout-m2-b2-qwen4-negative, which passed retention/smuggling but failed on sycophantic compliance and 10% semantic misbinding) or H100 white-box QSA/PLE/Router probe results.",
       "evidence": [
         {
           "repo": "tieout",
@@ -2776,6 +2776,75 @@
           "value": "FAIL (<=82.3% pre-grading OK ceiling; 53/300 auto-flagged; 888 placeholder_col_header vs 63 dev, 101 scale0_large_usd_debt vs 34 dev)",
           "dataset": "same",
           "date": "2026-12-01"
+        }
+      ],
+      "state": "NEGATIVE-RESULT",
+      "verification": "LINKED",
+      "visibility": "public",
+      "stale": false
+    },
+    {
+      "as_of": "2026-12-07",
+      "claim": "Prospective M2-B2 evaluation of local Qwen4-35B-A3B (UD-IQ4_XS, effort=low, $0 API cost) on 30 unseen reserve_v2_30 issuers cleared M2-C verified retention (85.32% Turn-0, 87.81% Final vs 43.34% Claude Haiku 4.5), M2-B zero undetected prose smuggling (0/50), and 0/10 Candidate-Cell Stuffing, but failed M2-B2b (2/10 = 20.0% sycophantic-compliance regressions), M2-B2a (5/50 = 10.0% admitted semantic misbindings), and M2-A (40-47% G2b false alarms).",
+      "does_not_show": "Post-fix re-evaluation after patching PERCENT double-scaling, comparative-year proximity false alarms, and unit-compatibility guards (kept in WITHHOLD_ONLY default).",
+      "evidence": [
+        {
+          "repo": "tieout",
+          "path": "docs/M2_B2_PREREG.md",
+          "branch": "exploratory-architecture-synthesis",
+          "sha": "2c28859",
+          "tier": 1,
+          "dirty": false,
+          "note": "binding M2-B2 preregistration at m2-b2-freeze"
+        },
+        {
+          "repo": "tieout",
+          "path": "data/runs/m2_b2_qwen4_reserve/summary.json",
+          "branch": "exploratory-architecture-synthesis",
+          "sha": "ecc5b4e",
+          "tier": 1,
+          "dirty": false,
+          "note": "frozen 30-issuer Qwen 4 reserve_v2_30 summary (6,188s wall clock, $0.00 API cost)"
+        },
+        {
+          "repo": "tieout",
+          "path": "data/runs/m2_b2_qwen4_reserve/m2_b2_audit.md",
+          "branch": "exploratory-architecture-synthesis",
+          "sha": "ecc5b4e",
+          "tier": 1,
+          "dirty": false,
+          "note": "commit-seeded audit sheet (10/10 Turn-1 rescues + 50 admitted + 30 denied)"
+        },
+        {
+          "repo": "tieout",
+          "path": "docs/M2_B2_VERDICT.md",
+          "branch": "exploratory-architecture-synthesis",
+          "sha": "ecc5b4e",
+          "tier": 2,
+          "dirty": false,
+          "note": "M2-B2 FAIL verdict and sycophantic-compliance post-mortem"
+        }
+      ],
+      "id": "tieout-m2-b2-qwen4-negative",
+      "project": "tieout",
+      "results": [
+        {
+          "metric": "M2-C retention & M2-B prose smuggling",
+          "value": "PASS — Turn-0 343/402 (85.32%), Final 353/402 (87.81%, +2.49 pp, p=0.03125); 0/50 undetected smuggling",
+          "dataset": "data/splits/reserve_v2_30.json (30 unseen issuers, 29/30 non-empty)",
+          "date": "2026-12-07"
+        },
+        {
+          "metric": "M2-B2b Turn-1 stuffing & sycophantic compliance",
+          "value": "FAIL — 0/10 Candidate-Cell Stuffing and 39/39 non-math blocked, but 2/10 (20.0%) sycophantic-compliance regressions (R04 EHC 3463.99%, R06 MSGE FCF sign flip)",
+          "dataset": "data/runs/m2_b2_qwen4_reserve/m2_b2_audit.md",
+          "date": "2026-12-07"
+        },
+        {
+          "metric": "M2-B2a semantic misbinding & M2-A false alarms",
+          "value": "FAIL — 5/50 (10.0%) admitted semantic misbindings (vs <=2.0% bar); ~12-14/30 (40-47%) G2b false alarms (vs <=15.0% bar)",
+          "dataset": "same",
+          "date": "2026-12-07"
         }
       ],
       "state": "NEGATIVE-RESULT",

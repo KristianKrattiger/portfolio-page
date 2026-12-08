@@ -17,7 +17,7 @@
       "name": "Deterministic build",
       "command": "python build.py --date 2026-12-07 (twice, sha256 over all files)",
       "result": "PASS",
-      "detail": "build 1 9a6d2275d4cdeacd..., build 2 9a6d2275d4cdeacd..."
+      "detail": "build 1 1b0445da2a4c1be9..., build 2 1b0445da2a4c1be9..."
     },
     {
       "name": "No external hosts beyond evidence links; no secrets, IPs, *.ts.net names, hostnames, analytics",
@@ -29,7 +29,7 @@
       "name": "Internal link check (files and #fragments)",
       "command": "html.parser over dist/*.html",
       "result": "PASS",
-      "detail": "2038 internal links in 40 pages"
+      "detail": "2050 internal links in 40 pages"
     },
     {
       "name": "HTML well-formedness (tag balance, duplicate ids)",
@@ -59,7 +59,7 @@
       "name": "Pages render with JS off",
       "command": "static check + msedge --headless --dump-dom on a script-stripped copy",
       "result": "PASS",
-      "detail": "ledger has 66 tags server-rendered for 66 public entries; JS-only filter form hidden by default: True"
+      "detail": "ledger has 67 tags server-rendered for 67 public entries; JS-only filter form hidden by default: True"
     },
     {
       "name": "Tieout static workpapers (co-located HTML + .xlsx, relative links, standalone header)",

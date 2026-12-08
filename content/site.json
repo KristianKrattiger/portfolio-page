@@ -54,7 +54,8 @@
       "1b306b6",
       "750aa62",
       "10226eb",
-      "2c28859"
+      "2c28859",
+      "ecc5b4e"
     ]
   },
   "extra_links": {
@@ -690,7 +691,8 @@
         "tieout-m2-m3-v1-negative",
         "tieout-layer2-verifier-v4",
         "tieout-v1-1-workpapers",
-        "tieout-qwen4-dev20-math-only"
+        "tieout-qwen4-dev20-math-only",
+        "tieout-m2-b2-qwen4-negative"
       ],
       "writeups": [
         {
@@ -699,7 +701,7 @@
           "label": "Tieout — What I Found Building a Zero-LLM Credit Workpaper Verifier",
           "subtitle": "M1-v1/v2 Layer 1 parser benchmarks, M2/M3-v1 Candidate-Cell Stuffing post-mortem, Layer 2 fixes, and the v1.1 withhold-first pivot",
           "date": "2026-12-07",
-          "summary": "Prospective tests across two sealed 30-issuer 10-K splits (M1-v1 FAIL, M1-v2 PASS at 96.0%; M2/M3-v1 FAIL on 66.7% Turn-1 Candidate-Cell Stuffing), the v1.1 withhold-first pivot, and local Qwen4-35B-A3B dev_20 calibration (100.0% on 3-issuer sweep, 84.45% across 20 issuers under surgical math_only repair) frozen at m2-b2-freeze.",
+          "summary": "Prospective tests across two sealed 30-issuer 10-K splits: M1-v1 FAIL, M1-v2 PASS (96.0%), M2/M3-v1 FAIL (66.7% Candidate-Cell Stuffing), and M2-B2 Qwen4-35B-A3B FAIL (85.32% Turn-0 / 87.81% Final retention and 0/10 stuffing, but 2/10 sycophantic-compliance regressions and 10.0% semantic misbinding), confirming the v1.1 withhold-first default.",
           "source": "content/writeups/tieout/study.md",
           "link_rewrites": {}
         }
@@ -723,7 +725,7 @@
             "detail": "Layer 3 emits standalone split-pane HTML tearsheets with honest trust badges (CELL_BOUND, FORMULA_CHECKED, SPAN_QUOTED, CONFLICT_FLAGGED, WITHHELD), Not-Read exhibit accounting, and live-formula .xlsx workbooks."
           }
         ],
-        "tradeoff": "Enabling 1-turn D_only repair initially appeared to lift Claude retention by +18.51 pp on reserve_v2_30, until blind manual G2b auditing revealed Candidate-Cell Stuffing in 6/9 (66.7%) Turn-1 rescues. Tieout v1.1 disables repair by default (WITHHOLD_ONLY) until a prospective M2/M3-v2 test clears the <=2.0% semantic misbinding bar.",
+        "tradeoff": "Enabling 1-turn D_only repair initially appeared to lift Claude retention by +18.51 pp on reserve_v2_30, until blind manual G2b auditing revealed Candidate-Cell Stuffing in 6/9 (66.7%) Turn-1 rescues. Restricting Turn-1 to surgical math_only repair on local Qwen4-35B-A3B (M2-B2, $0 API cost) eliminated Candidate-Cell Stuffing (0/10) and hit 85.32% Turn-0 / 87.81% Final retention with 0/50 smuggling, but still failed M2-B2 on 2/10 (20%) sycophantic-compliance regressions, 5/50 (10%) admitted semantic misbindings, and 40-47% G2b false alarms. Tieout v1.1 keeps repair_enabled=False (WITHHOLD_ONLY).",
         "artifacts": [
           {
             "label": "M1-v1 FAIL verdict (reserve_30)",
@@ -750,6 +752,14 @@
             "entry_id": "tieout-m2-m3-v1-negative"
           },
           {
+            "label": "M2-B2 FAIL verdict (Qwen4-35B-A3B 30-issuer reserve)",
+            "repo": "tieout",
+            "branch": "exploratory-architecture-synthesis",
+            "sha": "ecc5b4e",
+            "path": "docs/M2_B2_VERDICT.md",
+            "entry_id": "tieout-m2-b2-qwen4-negative"
+          },
+          {
             "label": "v1.1.1 Architecture & HTML/Excel exporter",
             "repo": "tieout",
             "branch": "exploratory-architecture-synthesis",
@@ -761,13 +771,12 @@
       },
       "open_questions": [
         {
-          "q": "Does the redesigned Layer 2 verifier (Candidate-Cell Stuffing guard + AST operand/metric stuffing guard) clear <=2.0% semantic misbinding and <=15.0% false alarms prospectively on an unseen M2/M3-v2 split?",
+          "q": "Do fixing ast_eval PERCENT double-scaling, Stage 2.1 comparative-year proximity, and unit-compatibility guards eliminate the 2/10 sycophantic-compliance regressions and bring semantic misbinding below 2.0% and G2b false alarms below 15.0%?",
           "ids": [
-            "tieout-m2-m3-v1-negative",
-            "tieout-layer2-verifier-v4",
-            "tieout-qwen4-dev20-math-only"
+            "tieout-m2-b2-qwen4-negative",
+            "tieout-layer2-verifier-v4"
           ],
-          "resolves": "Running the frozen m2-b2-freeze Qwen4-35B-A3B binary on reserve_v2_30.json with blind audit of 100% of Turn-1 rescues + 50 admitted + 30 denied claims."
+          "resolves": "Patching the four surfaced Layer 2/ast_eval bugs and re-testing prospectively on a fresh issuer-disjoint split."
         },
         {
           "q": "Which expansion unlocks greater analyst utility first: Exhibit 4.x/10.x indenture & credit-agreement ingestion (currently logged in Not-Read) or multi-filing 10-Q/8-K LTM bridges (M4)?",
